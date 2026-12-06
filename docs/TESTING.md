@@ -77,7 +77,9 @@ Scenarios:
 17. Options page renders, saves settings and clears the cache.
 18. No uncaught page errors during the suite.
 
-`evidence/e2e-report.json` contains the machine-readable results.
+`evidence/e2e-report.json` contains the machine-readable results. The same
+suite was run against the packaged `dist/chrome` directory
+(`evidence/e2e-report-dist-chrome.json`) and passed 18/18.
 
 ## Live tests
 
@@ -128,6 +130,7 @@ node tests/e2e/live-shot.mjs --video=dQw4w9WgXcQ --mode=anon \
 | `live-write-starwars` | ready | reddit | — | 499 → 500 | vote 1→2→1, save/unsave, load-more |
 | `live-write-archived` | ready | reddit | — | 476 → 477 | 952/952 votes disabled, save/unsave, load-more |
 | `live-comment` | ready | reddit | 3 | 2 → 3 → 2 | posted a real comment to r/test, edited it ("Comment updated."), deleted it ("Comment deleted.") |
+| `live-packaged-chrome` | ready | reddit | 46 | 499 | same result using the packaged `dist/chrome` build, not the source tree |
 
 `evidence/live-error.json` shows the deliberate failure; the page still renders
 a usable panel with retry, Reddit search, ueddit mirror and YouTube comment
@@ -160,6 +163,7 @@ verified to install the same codebase; its MV3 event page uses
 | `evidence/live-write-starwars.png` | recent thread after write round-trips |
 | `evidence/live-error.png` | live error panel with source attempts |
 | `evidence/live-comment-posted.png` | a real comment posted and edited through RoYT, then deleted |
+| `evidence/live-packaged-chrome.png` | the packaged Chrome build running on live YouTube |
 | `evidence/mock-happy.png` | deterministic happy path (`r/testsub`, nested replies) |
 | `evidence/mock-mirror.png` | mirror fallback |
 | `evidence/mock-empty.png` | no-threads state |
