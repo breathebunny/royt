@@ -303,7 +303,6 @@ async function performFetch(spec, endpoints) {
         error: error && error.name === "AbortError" ? "timeout" : String(error && error.message),
       });
       lastFailure = { error: error, response: null };
-      record({ url: spec.url, status: 0, ms: now() - attemptStart, attempt: attempt, error: "network" });
       if (attempt === maxAttempts) {
         const classified = classifyNetworkError(error, host);
         return {
@@ -322,7 +321,6 @@ async function performFetch(spec, endpoints) {
     const ms = now() - attemptStart;
     if (!response.ok) {
       attempts.push({ attempt: attempt, status: response.status, ms: ms });
-      record({ url: spec.url, status: response.status, ms: ms, attempt: attempt });
       lastFailure = { response: response, error: null };
 
       const retryable =
@@ -401,7 +399,6 @@ async function performFetch(spec, endpoints) {
     });
 
     attempts.push({ attempt: attempt, status: response.status, ms: now() - attemptStart });
-    record({ url: spec.url, status: response.status, ms: now() - attemptStart, attempt: attempt });
 
     const result = {
       ok: true,
