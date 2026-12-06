@@ -1,5 +1,5 @@
 Running web extension from /Users/tommyau/Documents/deepseek-harness/default-workspace/royt-fixed/dist/firefox
-Profile directory not found. Creating directory /tmp/royt-ff-profile2
+Profile directory not found. Creating directory /tmp/royt-ff-profile3
 Use --verbose or --devtools to see logging
 Installed /Users/tommyau/Documents/deepseek-harness/default-workspace/royt-fixed/dist/firefox as a temporary add-on
 Automatic extension reloading has been disabled

@@ -345,10 +345,16 @@
         }
       }
 
-      /* A successful mirror answer (even zero results) is authoritative in
-         mirror-first mode.  In Reddit-first mode the loop has already tried
-         Reddit, so stop here too. */
-      if (source === "arctic") return { threads: threads || [], attempts: attempts, source: source };
+      /* A successful mirror answer (even zero results) is authoritative when
+         the user is signed out or when Reddit was already tried.  In
+         mirror-first mode with a signed-in session, zero Arctic results still
+         fall through to Reddit so a brand-new thread is not missed. */
+      if (source === "arctic") {
+        if (threads.length > 0 || !signedIn || !preferMirror) {
+          return { threads: threads || [], attempts: attempts, source: source };
+        }
+        source = null;
+      }
     }
 
     if (!hadSuccessfulResponse) {
@@ -412,19 +418,28 @@
 
   async function fetchArcticThread(post, sort) {
     const base = (await endpoints()).arctic;
-    const details = await request({
-      url:
-        base +
-        "/api/posts/ids?ids=" +
-        encodeURIComponent(post.id) +
-        "&fields=" +
-        encodeURIComponent("id,subreddit,title,author,score,num_comments,created_utc,url,over_18,spoiler,link_flair_text,selftext"),
-      credentials: "omit",
-      accept: "application/json",
-      timeoutMs: 20000,
-      attempts: 2,
-      cacheTtlMs: CACHE_TTL.post,
-    });
+    let rawPost = null;
+    try {
+      const details = await request({
+        url:
+          base +
+          "/api/posts/ids?ids=" +
+          encodeURIComponent(post.id) +
+          "&fields=" +
+          encodeURIComponent("id,subreddit,title,author,score,num_comments,created_utc,url,over_18,spoiler,link_flair_text,selftext"),
+        credentials: "omit",
+        accept: "application/json",
+        timeoutMs: 20000,
+        attempts: 2,
+        cacheTtlMs: CACHE_TTL.post,
+      });
+      const detailsJson = util.safeJsonParse(details.body);
+      if (detailsJson.ok && detailsJson.value && Array.isArray(detailsJson.value.data)) {
+        rawPost = detailsJson.value.data[0] || null;
+      }
+    } catch (error) {
+      /* Post metadata is optional; the search result already has enough. */
+    }
     const tree = await request({
       url:
         base +
@@ -438,17 +453,11 @@
       cacheTtlMs: CACHE_TTL.thread,
     });
 
-    const detailsJson = util.safeJsonParse(details.body);
     const treeJson = util.safeJsonParse(tree.body);
-    if (!detailsJson.ok || !treeJson.ok) {
+    if (!treeJson.ok) {
       throw new RoYTError("PARSE", "Arctic Shift returned unreadable JSON.");
     }
-    const rawPost =
-      detailsJson.value && Array.isArray(detailsJson.value.data) ? detailsJson.value.data[0] : null;
-    if (!rawPost) {
-      throw new RoYTError("NOT_FOUND", "This thread is not present in the Arctic Shift archive.");
-    }
-    const mergedPost = util.normalisePost(Object.assign({}, post, rawPost), "arctic");
+    const mergedPost = util.normalisePost(Object.assign({}, post, rawPost || {}), "arctic");
     const children = treeJson.value && Array.isArray(treeJson.value.data) ? treeJson.value.data : [];
     const normalised = util.normaliseComments(children, { postPermalink: mergedPost.permalink });
     return {

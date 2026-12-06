@@ -1,90 +1,90 @@
-RoYT 3.0.0 build (2026-12-06T12:26:58.580Z)
+RoYT 3.0.0 build (2026-12-06T12:31:05.324Z)
 package: royt-fixed
 
 Chrome/Chromium: dist/royt-chrome-3.0.0.zip
-  bytes: 240681
-  sha256: 38f33b87a1744df3379905d18c384ae9a4847f3c1bc612c0178ffd1dad5ec056
+  bytes: 240776
+  sha256: e14fde7e62d3718fd9b7629fbb3ee77ef553743fc507bed58c7fab55360f13c8
 
 Firefox: dist/royt-firefox-3.0.0.zip
-  bytes: 240800
-  sha256: a39cc3f847847f4a40654182b916efeba127ab0d568dce02f5940913b7395d0c
+  bytes: 240895
+  sha256: 85be5e802c1364576d6d93c696eb519ce19b488d16bafdda6e8302f129341bc4
 
 Chrome files:
 Archive:  dist/royt-chrome-3.0.0.zip
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-        0  12-06-2026 20:26   options/
-     6185  12-06-2026 20:26   options/options.js
-     4468  12-06-2026 20:26   options/options.html
-     3860  12-06-2026 20:26   options/options.css
-     2370  12-06-2026 20:26   LICENSE.md
-    16411  12-06-2026 20:26   background.js
-     2456  12-06-2026 20:26   PRIVACY.md
-        0  12-06-2026 20:26   icons/
-    27741  12-06-2026 20:26   icons/icon128.png
-     1300  12-06-2026 20:26   manifest.json
-        0  12-06-2026 20:26   _locales/
-        0  12-06-2026 20:26   _locales/en_US/
-    15190  12-06-2026 20:26   _locales/en_US/messages.json
-        0  12-06-2026 20:26   _locales/no/
-    15354  12-06-2026 20:26   _locales/no/messages.json
-        0  12-06-2026 20:26   _locales/de/
-    16772  12-06-2026 20:26   _locales/de/messages.json
-        0  12-06-2026 20:26   _locales/fr/
-    16555  12-06-2026 20:26   _locales/fr/messages.json
-        0  12-06-2026 20:26   _locales/es/
-    15344  12-06-2026 20:26   _locales/es/messages.json
-        0  12-06-2026 20:26   _locales/en/
-    16378  12-06-2026 20:26   _locales/en/messages.json
-        0  12-06-2026 20:26   royt/
-    28071  12-06-2026 20:26   royt/util.js
-    44456  12-06-2026 20:26   royt/ui.js
-   100865  12-06-2026 20:26   royt/snuownd.js
-     9236  12-06-2026 20:26   royt/redditblocked.svg
-    29566  12-06-2026 20:26   royt/main.js
-   167610  12-06-2026 20:26   royt/redditoverload.svg
-    17256  12-06-2026 20:26   royt/style.css
-    29155  12-06-2026 20:26   royt/api.js
-    41283  12-06-2026 20:26   royt/redditbroken.svg
+        0  12-06-2026 20:31   options/
+     6185  12-06-2026 20:31   options/options.js
+     4468  12-06-2026 20:31   options/options.html
+     3860  12-06-2026 20:31   options/options.css
+     2370  12-06-2026 20:31   LICENSE.md
+    16411  12-06-2026 20:31   background.js
+     2456  12-06-2026 20:31   PRIVACY.md
+        0  12-06-2026 20:31   icons/
+    27741  12-06-2026 20:31   icons/icon128.png
+     1300  12-06-2026 20:31   manifest.json
+        0  12-06-2026 20:31   _locales/
+        0  12-06-2026 20:31   _locales/en_US/
+    15190  12-06-2026 20:31   _locales/en_US/messages.json
+        0  12-06-2026 20:31   _locales/no/
+    15354  12-06-2026 20:31   _locales/no/messages.json
+        0  12-06-2026 20:31   _locales/de/
+    16772  12-06-2026 20:31   _locales/de/messages.json
+        0  12-06-2026 20:31   _locales/fr/
+    16555  12-06-2026 20:31   _locales/fr/messages.json
+        0  12-06-2026 20:31   _locales/es/
+    15344  12-06-2026 20:31   _locales/es/messages.json
+        0  12-06-2026 20:31   _locales/en/
+    16378  12-06-2026 20:31   _locales/en/messages.json
+        0  12-06-2026 20:31   royt/
+    28071  12-06-2026 20:31   royt/util.js
+    44456  12-06-2026 20:31   royt/ui.js
+   100865  12-06-2026 20:31   royt/snuownd.js
+     9236  12-06-2026 20:31   royt/redditblocked.svg
+    29566  12-06-2026 20:31   royt/main.js
+   167610  12-06-2026 20:31   royt/redditoverload.svg
+    17256  12-06-2026 20:31   royt/style.css
+    29439  12-06-2026 20:31   royt/api.js
+    41283  12-06-2026 20:31   royt/redditbroken.svg
 ---------                     -------
-   627882                     33 files
+   628166                     33 files
 
 Firefox files:
 Archive:  dist/royt-firefox-3.0.0.zip
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-        0  12-06-2026 20:26   options/
-     6185  12-06-2026 20:26   options/options.js
-     4468  12-06-2026 20:26   options/options.html
-     3860  12-06-2026 20:26   options/options.css
-     2370  12-06-2026 20:26   LICENSE.md
-    16411  12-06-2026 20:26   background.js
-     2456  12-06-2026 20:26   PRIVACY.md
-        0  12-06-2026 20:26   icons/
-    27741  12-06-2026 20:26   icons/icon128.png
-     1559  12-06-2026 20:26   manifest.json
-        0  12-06-2026 20:26   _locales/
-        0  12-06-2026 20:26   _locales/en_US/
-    15190  12-06-2026 20:26   _locales/en_US/messages.json
-        0  12-06-2026 20:26   _locales/no/
-    15354  12-06-2026 20:26   _locales/no/messages.json
-        0  12-06-2026 20:26   _locales/de/
-    16772  12-06-2026 20:26   _locales/de/messages.json
-        0  12-06-2026 20:26   _locales/fr/
-    16555  12-06-2026 20:26   _locales/fr/messages.json
-        0  12-06-2026 20:26   _locales/es/
-    15344  12-06-2026 20:26   _locales/es/messages.json
-        0  12-06-2026 20:26   _locales/en/
-    16378  12-06-2026 20:26   _locales/en/messages.json
-        0  12-06-2026 20:26   royt/
-    28071  12-06-2026 20:26   royt/util.js
-    44456  12-06-2026 20:26   royt/ui.js
-   100865  12-06-2026 20:26   royt/snuownd.js
-     9236  12-06-2026 20:26   royt/redditblocked.svg
-    29566  12-06-2026 20:26   royt/main.js
-   167610  12-06-2026 20:26   royt/redditoverload.svg
-    17256  12-06-2026 20:26   royt/style.css
-    29155  12-06-2026 20:26   royt/api.js
-    41283  12-06-2026 20:26   royt/redditbroken.svg
+        0  12-06-2026 20:31   options/
+     6185  12-06-2026 20:31   options/options.js
+     4468  12-06-2026 20:31   options/options.html
+     3860  12-06-2026 20:31   options/options.css
+     2370  12-06-2026 20:31   LICENSE.md
+    16411  12-06-2026 20:31   background.js
+     2456  12-06-2026 20:31   PRIVACY.md
+        0  12-06-2026 20:31   icons/
+    27741  12-06-2026 20:31   icons/icon128.png
+     1559  12-06-2026 20:31   manifest.json
+        0  12-06-2026 20:31   _locales/
+        0  12-06-2026 20:31   _locales/en_US/
+    15190  12-06-2026 20:31   _locales/en_US/messages.json
+        0  12-06-2026 20:31   _locales/no/
+    15354  12-06-2026 20:31   _locales/no/messages.json
+        0  12-06-2026 20:31   _locales/de/
+    16772  12-06-2026 20:31   _locales/de/messages.json
+        0  12-06-2026 20:31   _locales/fr/
+    16555  12-06-2026 20:31   _locales/fr/messages.json
+        0  12-06-2026 20:31   _locales/es/
+    15344  12-06-2026 20:31   _locales/es/messages.json
+        0  12-06-2026 20:31   _locales/en/
+    16378  12-06-2026 20:31   _locales/en/messages.json
+        0  12-06-2026 20:31   royt/
+    28071  12-06-2026 20:31   royt/util.js
+    44456  12-06-2026 20:31   royt/ui.js
+   100865  12-06-2026 20:31   royt/snuownd.js
+     9236  12-06-2026 20:31   royt/redditblocked.svg
+    29566  12-06-2026 20:31   royt/main.js
+   167610  12-06-2026 20:31   royt/redditoverload.svg
+    17256  12-06-2026 20:31   royt/style.css
+    29439  12-06-2026 20:31   royt/api.js
+    41283  12-06-2026 20:31   royt/redditbroken.svg
 ---------                     -------
-   628141                     33 files
+   628425                     33 files
