@@ -1,0 +1,8 @@
+{
+  "scenario": "happy",
+  "state": "ready",
+  "source": "reddit",
+  "threads": 2,
+  "comments": 3,
+  "error": ""
+}

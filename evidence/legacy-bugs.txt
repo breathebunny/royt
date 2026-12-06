@@ -1,0 +1,12 @@
+parseHTML output: <p>hello</p><script>window.__legacy_pwned = 1;</script><iframe src="https://evil.example"></iframe><style>body{display:none}</style>
+script survived parseHTML: true
+iframe survived parseHTML: true
+style survived parseHTML: true
+typeof Utilities.isVideoPage: function
+bare isVideoPage is truthy: true
+resource path for redditbroken.svg: moz-extension://test-id/redditbroken.svg
+typeof Preferences.getString: undefined
+typeof Application.commentSection: undefined
+manifest_version: 2
+permissions: ["https://api.reddit.com/","storage"]
+content script matches: ["*://*.youtube.com/*","*://*.youtu.be/*"]

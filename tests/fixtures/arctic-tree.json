@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "kind": "t1",
+      "data": {
+        "id": "m1",
+        "name": "t1_m1",
+        "parent_id": "t3_bbb222",
+        "author": "mirror_user",
+        "body": "Comment served by the Arctic Shift mirror.",
+        "score": 21,
+        "created_utc": 1704250100,
+        "edited": false,
+        "author_flair_text": null,
+        "gilded": 0,
+        "replies": {
+          "kind": "Listing",
+          "data": {
+            "children": [
+              {
+                "kind": "t1",
+                "data": {
+                  "id": "m2",
+                  "name": "t1_m2",
+                  "parent_id": "t1_m1",
+                  "author": "reply_user",
+                  "body": "Nested mirror reply.",
+                  "score": 4,
+                  "created_utc": 1704250200,
+                  "edited": false,
+                  "replies": ""
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

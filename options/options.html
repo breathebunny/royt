@@ -1,59 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reddit on YouTube — Settings</title>
+    <link href="options.css" rel="stylesheet" type="text/css" media="screen" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../icons/icon128.png" id="logo" alt="RoYT logo" />
+        <div>
+          <h1>Reddit on YouTube</h1>
+          <p class="subtitle">Settings</p>
+        </div>
+        <div id="versionContainer">
+          <span id="versiontext">Version</span>
+          <span id="version"></span>
+        </div>
+      </header>
 
-    <head>
-        <link href="options.css" rel="stylesheet" type="text/css" media="screen" />
-        <meta charset="utf-8">
-    </head>
+      <form id="options">
+        <section>
+          <h2>Display</h2>
+          <div class="row">
+            <label for="defaultDisplayAction">Show on a video by default</label>
+            <select id="defaultDisplayAction">
+              <option value="royt">Reddit comments</option>
+              <option value="gplus">YouTube comments</option>
+            </select>
+          </div>
+          <p class="hint">
+            The toggle in the RoYT header lets you override this per channel. Channel overrides are stored
+            automatically.
+          </p>
+        </section>
 
-    <body>
-        <main>
-            <header>
-                <img src="../icons/icon128.png" style="width: 60px; height: auto;" id="logo" alt="RoYT Logo" />
-                <h1>Reddit on Youtube</h1>
-                <div id="versionContainer">
-                    <span id="versiontext"></span>
-                    <span id="version"></span>
-                </div>
-            </header>
-            <section id="options">
-                <label for="hiddenPostScoreThreshold" class="label-number"></label>
-                <input type="number" name="hiddenPostScoreThreshold" id="hiddenPostScoreThreshold" />
-                <br/>
+        <section>
+          <h2>Filters</h2>
+          <div class="row">
+            <label for="hiddenPostScoreThreshold">Hide posts scored below</label>
+            <input type="number" id="hiddenPostScoreThreshold" min="-1" step="1" />
+          </div>
+          <div class="row">
+            <label for="hiddenCommentScoreThreshold">Hide comments scored below</label>
+            <input type="number" id="hiddenCommentScoreThreshold" min="-1" step="1" />
+          </div>
+          <p class="hint">Use -1 to disable a score filter. Hidden comments can still be expanded.</p>
 
-                <label for="hiddenCommentScoreThreshold" class="label-number"></label>
-                <input type="number" name="hiddenCommentScoreThreshold" id="hiddenCommentScoreThreshold" />
-                <br />
+          <div class="row row-top">
+            <label for="addSubredditsForExclusion">Excluded subreddits</label>
+            <div class="exclusion">
+              <div id="exclusioncontainer">
+                <input type="text" id="addSubredditsForExclusion" placeholder="subreddit" />
+                <button type="button" id="addSubredditToList">Add</button>
+              </div>
+              <ul id="excludedSubreddits"></ul>
+            </div>
+          </div>
+        </section>
 
-                <label for="defaultDisplayAction" class="label-select"></label>
-                <div class="selectContainer">
-                    <select name="defaultDisplayAction" id="defaultDisplayAction">
-                        <option value="royt"></option>
-                        <option value="gplus"></option>
-                    </select>
-                </div>
-                <br />
+        <section>
+          <h2>Comments</h2>
+          <div class="row">
+            <label for="threadSortType">Default sort</label>
+            <select id="threadSortType">
+              <option value="confidence">Confidence</option>
+              <option value="top">Top</option>
+              <option value="new">New</option>
+              <option value="controversial">Controversial</option>
+              <option value="old">Old</option>
+              <option value="qa">Q&amp;A</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="preferMirror">Prefer public mirrors</label>
+            <input type="checkbox" id="preferMirror" />
+          </div>
+          <p class="hint">
+            When enabled, RoYT reads from Arctic Shift / PullPush before trying Reddit directly. Useful when
+            Reddit blocks the browser session, or when you are signed out.
+          </p>
+          <div class="row">
+            <label for="showDiagnostics">Show request diagnostics</label>
+            <input type="checkbox" id="showDiagnostics" />
+          </div>
+          <p class="hint">Adds a small request log under the Reddit comments and in error panels.</p>
+        </section>
 
-                <input type="checkbox" class="checkbox" id="showGooglePlusWhenNoPosts" />
-                <label for="showGooglePlusWhenNoPosts" class="label-checkbox"></label>
-                <br />
+        <section>
+          <div class="buttons">
+            <button type="submit" class="primary">Save settings</button>
+            <button type="button" id="reset">Reset to defaults</button>
+            <button type="button" id="clearCache">Clear cached threads</button>
+          </div>
+          <p id="status" role="status"></p>
+        </section>
+      </form>
 
-                <input type="checkbox" class="checkbox" id="showGooglePlusButton" />
-                <label for="showGooglePlusButton" class="label-checkbox"></label>
-                <br />
-                <br />
-                <label for="addSubredditForExclusion" class=""></label>
-                <div id="exclusioncontainer">
-                    <input type="text" name="addSubredditsForExclusion" id="addSubredditsForExclusion"></input>
-                    <button id="addSubredditToList"></button>
-                </div>
-                <ul id="excludedSubreddits"></ul>
-
-                <button id="submit"></button>
-                <button id="reset"></button>
-            </section>
-        </main>
-        <script type="text/javascript" src="options.js"></script>
-    </body>
-
+      <footer>
+        <p>
+          Data sources: Reddit, <a href="https://arctic-shift.photon-reddit.com" target="_blank" rel="noopener">Arctic Shift</a>,
+          <a href="https://api.pullpush.io" target="_blank" rel="noopener">PullPush</a>. Human-readable mirror:
+          <a href="https://www.ueddit.com" target="_blank" rel="noopener">ueddit.com</a>.
+        </p>
+        <p>RoYT never stores your Reddit password. Requests reuse your existing Reddit browser session.</p>
+      </footer>
+    </main>
+    <script src="options.js"></script>
+  </body>
 </html>

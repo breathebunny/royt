@@ -1,0 +1,19 @@
+{
+  "videoId": "dQw4w9WgXcQ",
+  "withCookies": false,
+  "state": "ready",
+  "source": "arctic",
+  "threads": 65,
+  "comments": 368,
+  "signedIn": false,
+  "error": "",
+  "archived": true,
+  "tabs": [],
+  "tabSelect": "0",
+  "logs": [
+    "[info] [RoYT] content script ready (v3.0.0)",
+    "[info] [RoYT] video=dQw4w9WgXcQ channel=Rick Astley signedIn=false",
+    "[info] [RoYT] YouTube re-rendered the comments area; re-mounting RoYT.",
+    "[info] [RoYT] loaded 368 comments from arctic for r/videos"
+  ]
+}

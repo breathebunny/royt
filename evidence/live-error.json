@@ -1,0 +1,19 @@
+{
+  "videoId": "dQw4w9WgXcQ",
+  "withCookies": false,
+  "state": "error",
+  "source": "",
+  "threads": 0,
+  "comments": 0,
+  "signedIn": false,
+  "error": "UNAVAILABLE",
+  "archived": false,
+  "tabs": [],
+  "tabSelect": null,
+  "logs": [
+    "[info] [RoYT] content script ready (v3.0.0)",
+    "[info] [RoYT] video=dQw4w9WgXcQ channel=Rick Astley signedIn=false",
+    "[error] [RoYT] failed: UNAVAILABLE Every source RoYT tried failed to search Reddit. Reddit may be blocking this network and the public mirrors may be rate limited. {attempts: Array(3)}",
+    "[info] [RoYT] YouTube re-rendered the comments area; re-mounting RoYT."
+  ]
+}

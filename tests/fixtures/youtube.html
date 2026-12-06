@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Test Video - YouTube</title>
+    <meta itemprop="author" content="TestChannel" />
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; }
+      #owner { padding: 8px 24px; }
+      ytd-comments { display: block; max-width: 1000px; margin: 0 24px; }
+      ytd-item-section-renderer { display: block; }
+    </style>
+  </head>
+  <body>
+    <ytd-app>
+      <ytd-watch-flexy>
+        <div id="columns">
+          <div id="primary">
+            <div id="owner">
+              <ytd-video-owner-renderer>
+                <div id="upload-info">
+                  <div id="owner-name"><a href="/@TestChannel">TestChannel</a></div>
+                  <ytd-channel-name><a href="/@TestChannel">TestChannel</a></ytd-channel-name>
+                </div>
+              </ytd-video-owner-renderer>
+            </div>
+            <div id="below">
+              <ytd-comments id="comments">
+                <ytd-comments-header-renderer>
+                  <h2>Comments</h2>
+                </ytd-comments-header-renderer>
+                <ytd-item-section-renderer id="sections">
+                  <div class="youtube-comment">A YouTube comment that should be hidden while Reddit is shown.</div>
+                </ytd-item-section-renderer>
+              </ytd-comments>
+            </div>
+          </div>
+        </div>
+      </ytd-watch-flexy>
+    </ytd-app>
+  </body>
+</html>

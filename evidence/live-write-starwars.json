@@ -1,0 +1,36 @@
+{
+  "videoId": "-2--8j4JRcI",
+  "results": {
+    "commentId": "t1_19tfcoyt9drog",
+    "archived": {
+      "isArchived": false,
+      "notice": "",
+      "disabledVotes": 0
+    },
+    "afterUpvote": {
+      "score": "2 points",
+      "active": true,
+      "toast": ""
+    },
+    "afterUnvote": {
+      "score": "1 point",
+      "before": "1 point",
+      "active": false,
+      "toast": ""
+    },
+    "saveBefore": "save",
+    "afterSave": {
+      "label": "unsave",
+      "toast": ""
+    },
+    "afterUnsave": {
+      "label": "save",
+      "toast": ""
+    },
+    "loadMore": {
+      "before": 499,
+      "after": 500,
+      "toast": ""
+    }
+  }
+}

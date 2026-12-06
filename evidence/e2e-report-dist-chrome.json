@@ -1,0 +1,78 @@
+{
+  "when": "2026-12-06T12:26:58.419Z",
+  "results": [
+    {
+      "name": "happy path renders Reddit threads and comments",
+      "ok": true
+    },
+    {
+      "name": "comment HTML is sanitised (no script, iframe or event handlers)",
+      "ok": true
+    },
+    {
+      "name": "mirror fallback when Reddit is signed out and blocking",
+      "ok": true
+    },
+    {
+      "name": "empty state when no thread links to the video",
+      "ok": true
+    },
+    {
+      "name": "error state when every search source fails",
+      "ok": true
+    },
+    {
+      "name": "thread error shows per-source attempts",
+      "ok": true
+    },
+    {
+      "name": "malformed Reddit JSON falls back to the mirror",
+      "ok": true
+    },
+    {
+      "name": "load more comments appends replies",
+      "ok": true
+    },
+    {
+      "name": "reply form posts a comment, then edits and deletes it",
+      "ok": true
+    },
+    {
+      "name": "vote and save round-trips send the right Reddit API calls",
+      "ok": true
+    },
+    {
+      "name": "SPA navigation tears down and reloads for the new video",
+      "ok": true
+    },
+    {
+      "name": "switching to YouTube comments shows YouTube and the return pill",
+      "ok": true
+    },
+    {
+      "name": "channel toggle persists and hides Reddit per channel",
+      "ok": true
+    },
+    {
+      "name": "preferMirror uses Arctic Shift even when signed in",
+      "ok": true
+    },
+    {
+      "name": "options page renders, saves and clears cache",
+      "ok": true
+    },
+    {
+      "name": "no uncaught page errors during the suite",
+      "ok": true
+    }
+  ],
+  "consoleErrors": [],
+  "scenarios": [
+    "happy",
+    "empty",
+    "error",
+    "mirror",
+    "threadError",
+    "malformed"
+  ]
+}

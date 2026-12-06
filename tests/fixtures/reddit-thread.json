@@ -1,0 +1,123 @@
+[
+  {
+    "kind": "Listing",
+    "data": {
+      "modhash": "testmodhash123",
+      "dist": 1,
+      "children": [
+        {
+          "kind": "t3",
+          "data": {
+            "id": "aaa111",
+            "name": "t3_aaa111",
+            "subreddit": "testsub",
+            "title": "A & test thread with \"quotes\"",
+            "author": "alice",
+            "score": 1234,
+            "num_comments": 56,
+            "created_utc": 1793500000,
+            "permalink": "/r/testsub/comments/aaa111/a_test_thread/",
+            "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "domain": "youtube.com",
+            "over_18": false,
+            "spoiler": false,
+            "link_flair_text": "Discussion",
+            "likes": null,
+            "saved": false,
+            "archived": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Listing",
+    "data": {
+      "children": [
+        {
+          "kind": "t1",
+          "data": {
+            "id": "c1",
+            "name": "t1_c1",
+            "parent_id": "t3_aaa111",
+            "author": "bob",
+            "body": "First comment with **bold** and a [link](https://example.com).",
+            "score": 10,
+            "likes": null,
+            "saved": false,
+            "created_utc": 1793500010,
+            "edited": false,
+            "author_flair_text": "flair",
+            "gilded": 1,
+            "replies": {
+              "kind": "Listing",
+              "data": {
+                "children": [
+                  {
+                    "kind": "t1",
+                    "data": {
+                      "id": "c2",
+                      "name": "t1_c2",
+                      "parent_id": "t1_c1",
+                      "author": "carol",
+                      "body": "A reply that tries XSS <script>window.__royt_xss = true;</script><img src=\"x\" onerror=\"window.__royt_xss = true\">",
+                      "score": -2,
+                      "likes": false,
+                      "saved": false,
+                      "created_utc": 1793499998,
+                      "edited": 1704164900,
+                      "replies": "",
+                      "archived": false
+                    }
+                  },
+                  {
+                    "kind": "more",
+                    "data": {
+                      "id": "more1",
+                      "name": "t1_more1",
+                      "count": 3,
+                      "children": [
+                        "c9",
+                        "c10",
+                        "c11"
+                      ],
+                      "parent_id": "t1_c1"
+                    }
+                  }
+                ]
+              }
+            },
+            "archived": false
+          }
+        },
+        {
+          "kind": "t1",
+          "data": {
+            "id": "c3",
+            "name": "t1_c3",
+            "parent_id": "t3_aaa111",
+            "author": "dave",
+            "body": "[removed]",
+            "score": 0,
+            "likes": null,
+            "saved": false,
+            "created_utc": 1793500000,
+            "edited": false,
+            "replies": "",
+            "archived": false
+          }
+        },
+        {
+          "kind": "t1",
+          "data": {
+            "author": "broken",
+            "body": "This comment has no id and must be skipped.",
+            "archived": false,
+            "created_utc": 1793500000,
+            "edited": false
+          }
+        }
+      ]
+    }
+  }
+]

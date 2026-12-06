@@ -1,0 +1,79 @@
+RoYT API / DOM investigation matrix
+Date: 2026-12-06 (Asia/Hong_Kong)
+Browser: Playwright Chromium 1255 (Chrome for Testing) + extension worker, session of u/Sheeple9001
+Caveat: Reddit's edge behaviour varies by IP, session and time. Re-run the probes if a result differs.
+
+REDDIT
+-------------------------------------------------------------------------------
+GET  https://api.reddit.com/search.json?q=test
+     curl                              -> 403 text/html block page (189,908 bytes)
+GET  https://www.reddit.com/search.json?q=url:"dQw4w9WgXcQ"
+     browser fetch, credentials        -> 403 text/html block page
+GET  https://old.reddit.com/search.json?... 
+     browser fetch, credentials        -> 403 / 302
+GET  https://oauth.reddit.com/search?q=test   (no token)
+     curl                              -> 403
+GET  https://www.reddit.com/api/me.json
+     browser fetch, credentials        -> 200 JSON (modhash present)
+GET  https://www.reddit.com/r/teenagers/comments/1xqxqxj.json?limit=2
+     browser fetch, anonymous          -> 403 block page
+     extension worker, cookies         -> 200 JSON (12,054 bytes, modhash)
+GET  https://www.reddit.com/search/?q=url:"dQw4w9WgXcQ"&sort=relevance&t=all&limit=100
+     browser fetch, cookies            -> 200 old-Reddit HTML, 100 results
+     curl, anonymous                   -> 302 /login/?reason=lor2
+GET  https://old.reddit.com/search?q=url:"dQw4w9WgXcQ"
+     extension worker, cookies         -> 403 block page
+POST https://www.reddit.com/api/vote   (uh, id=t3_..., dir=1)
+     extension worker, cookies         -> 200 {}
+POST https://www.reddit.com/api/vote   (archived thread)
+     extension worker, cookies         -> 400 {"message":"This thing is archived and may no longer be voted on"}
+POST https://www.reddit.com/api/save   /api/unsave
+     extension worker, cookies         -> 200 {}
+POST https://www.reddit.com/api/morechildren.json
+     extension worker, cookies         -> 403 block page
+POST https://www.reddit.com/api/morechildren      (no .json)
+     extension worker, cookies         -> 200, legacy rendered "content" HTML for old-Reddit session
+GET  https://www.reddit.com/r/movies/comments/1y9dc8y/z/19tgxkji9143l.json
+     extension worker, cookies         -> 200 normal JSON comment listing
+
+ARCTIC SHIFT
+-------------------------------------------------------------------------------
+GET https://arctic-shift.photon-reddit.com/api/posts/search?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ&limit=100&sort=desc&fields=...
+    200 JSON, 34 KB with the reduced field set
+    fields=name,...          -> 400 {"error":"'name' is not a valid field"}
+    fields=...,permalink     -> 400 {"error":"'permalink' is not a valid field"}
+    fields=...,domain        -> 400 {"error":"'domain' is not a valid field"}
+    burst of parallel calls  -> 422 {"error":"Timeout. Maybe slow down a bit"} + x-ratelimit-reset
+     CORS: access-control-allow-origin: *
+GET https://arctic-shift.photon-reddit.com/api/comments/tree?link_id=t3_1xqxqxj&limit=500&start_breadth=50&start_depth=20
+    200 JSON tree, 77 KB, 26 top-level comments
+GET https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1xqxqxj
+    200 JSON (with _meta removal info)
+
+PULLPUSH
+-------------------------------------------------------------------------------
+GET https://api.pullpush.io/reddit/search/submission/?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ&size=3
+    200 but url filter ignored: returned 10 unrelated submissions
+GET https://api.pullpush.io/reddit/search/submission/?q=url%3AdQw4w9WgXcQ
+    200 full-text results unrelated to the URL
+GET https://api.pullpush.io/reddit/search/comment/?link_id=1xqxqxj&size=100
+    200 {"data":[],"metadata":{},"error":null}
+     CORS: *
+
+UEDDIT / REDLIB
+-------------------------------------------------------------------------------
+GET https://www.ueddit.com/
+    200 HTML: "Open Reddit without a login" / redirector to Redlib
+GET https://www.ueddit.com/r/teenagers/comments/1xqxqxj
+    200 HTML: "Redirecting to Redlib — Ueddit.com" (not a data API)
+Redlib instances: 307 / 403 Gandalf / 418 Anubis / 429 / Anubis "not a bot" / Cloudflare
+
+YOUTUBE DOM (live watch page, 2026-12-06)
+-------------------------------------------------------------------------------
+ytd-app 1, ytd-watch-flexy 1, ytd-comments#comments 1,
+ytd-item-section-renderer#sections 1, ytd-channel-name 3,
+#owner 1, #owner-name 1, ytd-comment-thread-renderer 20
+Channel name works via "#owner ytd-channel-name" ("Rick Astley") and
+"#owner-name a"; the original "ytd-channel-name.ytd-video-owner-renderer
+div:nth-child(1)" path is not reliable.
+yt-navigate-finish fires on SPA navigation.

@@ -1,0 +1,19 @@
+{
+  "videoId": "dQw4w9WgXcQ",
+  "withCookies": true,
+  "state": "ready",
+  "source": "reddit",
+  "threads": 65,
+  "comments": 476,
+  "signedIn": true,
+  "error": "",
+  "archived": true,
+  "tabs": [],
+  "tabSelect": "0",
+  "logs": [
+    "[info] [RoYT] content script ready (v3.0.0)",
+    "[info] [RoYT] video=dQw4w9WgXcQ channel=Rick Astley signedIn=true",
+    "[info] [RoYT] YouTube re-rendered the comments area; re-mounting RoYT.",
+    "[info] [RoYT] loaded 476 comments from reddit for r/videos"
+  ]
+}

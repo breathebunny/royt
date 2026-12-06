@@ -1,0 +1,19 @@
+{
+  "videoId": "-2--8j4JRcI",
+  "withCookies": true,
+  "state": "ready",
+  "source": "reddit",
+  "threads": 46,
+  "comments": 499,
+  "signedIn": true,
+  "error": "",
+  "archived": false,
+  "tabs": [],
+  "tabSelect": "0",
+  "logs": [
+    "[info] [RoYT] content script ready (v3.0.0)",
+    "[info] [RoYT] video=-2--8j4JRcI channel=Star Wars and 2 more signedIn=true",
+    "[info] [RoYT] YouTube re-rendered the comments area; re-mounting RoYT.",
+    "[info] [RoYT] loaded 499 comments from reddit for r/StarWars"
+  ]
+}

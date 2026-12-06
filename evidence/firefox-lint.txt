@@ -1,0 +1,10 @@
+
+> royt-fixed@3.0.0 lint:firefox
+> npx --yes web-ext@latest lint --source-dir dist/firefox --self-hosted
+
+Validation Summary:
+
+errors          0              
+notices         0              
+warnings        0              
+

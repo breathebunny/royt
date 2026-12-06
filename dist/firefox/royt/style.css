@@ -1,0 +1,977 @@
+/*
+ * RoYT styles.
+ *
+ * Everything is scoped under #royt (plus the two small elements RoYT adds to
+ * YouTube itself) so the extension cannot disturb YouTube's layout.
+ */
+
+#royt {
+  --royt-bg: #ffffff;
+  --royt-bg-soft: #f6f7f8;
+  --royt-bg-hover: #eef0f2;
+  --royt-text: #0f0f0f;
+  --royt-text-soft: #606060;
+  --royt-border: #e2e2e2;
+  --royt-accent: #ff4500;
+  --royt-accent-soft: #fff1ec;
+  --royt-link: #065fd4;
+  --royt-danger: #c00;
+  --royt-radius: 10px;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px 0 24px;
+  padding: 0;
+  color: var(--royt-text);
+  background: var(--royt-bg);
+  border: 1px solid var(--royt-border);
+  border-radius: var(--royt-radius);
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow: hidden;
+  contain: layout style;
+}
+
+html[dark] #royt,
+#royt[data-royt-theme="dark"] {
+  --royt-bg: #0f0f0f;
+  --royt-bg-soft: #1c1c1c;
+  --royt-bg-hover: #272727;
+  --royt-text: #f1f1f1;
+  --royt-text-soft: #aaaaaa;
+  --royt-border: #303030;
+  --royt-accent: #ff5700;
+  --royt-accent-soft: #2a1712;
+  --royt-link: #3ea6ff;
+  --royt-danger: #ff6b6b;
+}
+
+#royt *,
+#royt *::before,
+#royt *::after {
+  box-sizing: border-box;
+}
+
+#royt a {
+  color: var(--royt-link);
+  text-decoration: none;
+}
+
+#royt a:hover {
+  text-decoration: underline;
+}
+
+#royt button {
+  font: inherit;
+}
+
+#royt .royt_bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--royt-bg-soft);
+  border-bottom: 1px solid var(--royt-border);
+}
+
+#royt .royt_brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#royt .royt_brand_mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--royt-accent);
+  font-weight: 800;
+}
+
+#royt .royt_tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 120px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+#royt .royt_tabs_compact {
+  overflow: visible;
+}
+
+#royt .royt_tab_select {
+  max-width: 280px;
+  width: 100%;
+}
+
+#royt .royt_tabs_empty {
+  min-height: 0;
+}
+
+#royt .royt_tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--royt-border);
+  border-radius: 999px;
+  background: var(--royt-bg);
+  color: var(--royt-text);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#royt .royt_tab:hover {
+  background: var(--royt-bg-hover);
+}
+
+#royt .royt_tab_active {
+  border-color: var(--royt-accent);
+  color: var(--royt-accent);
+  background: var(--royt-accent-soft);
+  font-weight: 600;
+}
+
+#royt .royt_tab_badge {
+  font-size: 11px;
+  background: var(--royt-accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 6px;
+  line-height: 16px;
+}
+
+#royt .royt_bar_right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+#royt .royt_bar_actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#royt .royt_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--royt-border);
+  border-radius: 18px;
+  background: var(--royt-bg);
+  color: var(--royt-text);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#royt .royt_button:hover {
+  background: var(--royt-bg-hover);
+  text-decoration: none;
+}
+
+#royt .royt_button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#royt .royt_button_primary {
+  background: var(--royt-accent);
+  border-color: var(--royt-accent);
+  color: #fff;
+}
+
+#royt .royt_button_primary:hover {
+  filter: brightness(0.94);
+  background: var(--royt-accent);
+}
+
+#royt .royt_icon_button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 16px;
+}
+
+#royt .royt_channel_toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--royt-text-soft);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#royt .royt_channel_toggle input {
+  accent-color: var(--royt-accent);
+  margin: 0;
+}
+
+#royt .royt_content {
+  padding: 0;
+}
+
+#royt .royt_loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 20px;
+}
+
+#royt .royt_loading_text {
+  margin: 0;
+  font-weight: 600;
+}
+
+#royt .royt_loading_hint {
+  margin: 4px 0 0;
+  color: var(--royt-text-soft);
+  font-size: 13px;
+}
+
+#royt .royt_spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--royt-border);
+  border-top-color: var(--royt-accent);
+  animation: royt_spin 0.9s linear infinite;
+  flex: 0 0 auto;
+}
+
+@keyframes royt_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#royt .royt_placeholder,
+#royt .royt_empty,
+#royt .royt_error {
+  padding: 22px 20px;
+}
+
+#royt .royt_empty_title {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+#royt .royt_empty_text {
+  margin: 0 0 12px;
+  color: var(--royt-text-soft);
+  max-width: 76ch;
+}
+
+#royt .royt_empty_meta {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_error {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+#royt .royt_error_image {
+  width: 96px;
+  max-height: 120px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+#royt .royt_error_body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#royt .royt_error_title {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+#royt .royt_error_message {
+  margin: 0 0 12px;
+  color: var(--royt-text-soft);
+  overflow-wrap: anywhere;
+}
+
+#royt .royt_details {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_details summary {
+  cursor: pointer;
+}
+
+#royt .royt_details ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+#royt .royt_actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#royt .royt_thread {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--royt-border);
+}
+
+#royt .royt_thread_title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+#royt .royt_thread_title_link {
+  color: var(--royt-text);
+}
+
+#royt .royt_thread_meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--royt-text-soft);
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+
+#royt .royt_thread_score {
+  color: var(--royt-text);
+  font-weight: 600;
+}
+
+#royt .royt_thread_actions_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#royt .royt_thread_actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#royt .royt_sort_wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_select {
+  max-width: 320px;
+  padding: 5px 6px;
+  border: 1px solid var(--royt-border);
+  border-radius: 6px;
+  background: var(--royt-bg);
+  color: var(--royt-text);
+  font-size: 12.5px;
+}
+
+#royt .royt_thread_picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--royt-text-soft);
+  max-width: 100%;
+}
+
+#royt .royt_badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--royt-bg-hover);
+  color: var(--royt-text-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+#royt .royt_badge_nsfw {
+  background: #ffebee;
+  color: #c62828;
+}
+
+#royt .royt_badge_mod {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+#royt .royt_badge_admin {
+  background: #e3f2fd;
+  color: #0d47a1;
+}
+
+#royt .royt_badge_gold {
+  background: #fff8e1;
+  color: #8d6e00;
+}
+
+#royt .royt_flair {
+  display: inline-block;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--royt-bg-hover);
+  color: var(--royt-text-soft);
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+#royt .royt_comments {
+  padding: 6px 18px 10px;
+}
+
+#royt .royt_comment {
+  position: relative;
+  padding: 8px 0 4px;
+}
+
+#royt .royt_comment_main {
+  min-width: 0;
+}
+
+#royt .royt_comment_meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_toggle {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--royt-text-soft);
+  cursor: pointer;
+  line-height: 18px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#royt .royt_toggle:hover {
+  background: var(--royt-bg-hover);
+  color: var(--royt-text);
+}
+
+#royt .royt_vote_box {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--royt-bg-soft);
+  border-radius: 999px;
+  padding: 0 4px;
+}
+
+#royt .royt_vote {
+  border: none;
+  background: transparent;
+  color: var(--royt-text-soft);
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 18px;
+  padding: 0 3px;
+}
+
+#royt .royt_vote:hover {
+  color: var(--royt-accent);
+}
+
+#royt .royt_vote:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+#royt .royt_vote_active {
+  color: var(--royt-accent);
+}
+
+#royt .royt_vote_score {
+  font-size: 11px;
+  min-width: 12px;
+  text-align: center;
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_author {
+  color: var(--royt-text);
+  font-weight: 600;
+}
+
+#royt .royt_author_op {
+  color: var(--royt-link);
+}
+
+#royt .royt_comment_score {
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_comment_time {
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_comment_body {
+  margin: 5px 0 2px 24px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#royt .royt_comment_body p {
+  margin: 0 0 0.6em;
+}
+
+#royt .royt_comment_body p:last-child {
+  margin-bottom: 0;
+}
+
+#royt .royt_comment_body blockquote {
+  margin: 0.5em 0;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--royt-border);
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_comment_body pre {
+  background: var(--royt-bg-soft);
+  padding: 8px 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+#royt .royt_comment_body code {
+  background: var(--royt-bg-soft);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 12.5px;
+}
+
+#royt .royt_comment_body pre code {
+  padding: 0;
+  background: transparent;
+}
+
+#royt .royt_comment_body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+#royt .royt_comment_body table {
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+#royt .royt_comment_body th,
+#royt .royt_comment_body td {
+  border: 1px solid var(--royt-border);
+  padding: 4px 6px;
+  font-size: 12.5px;
+}
+
+#royt .royt_comment_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 3px 0 2px 24px;
+  font-size: 11.5px;
+  color: var(--royt-text-soft);
+  flex-wrap: wrap;
+}
+
+#royt .royt_action_link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--royt-text-soft);
+  cursor: pointer;
+  font-size: 11.5px;
+  text-decoration: none;
+}
+
+#royt .royt_action_link:hover {
+  color: var(--royt-link);
+  text-decoration: underline;
+}
+
+#royt .royt_action_link.royt_danger:hover {
+  color: var(--royt-danger);
+}
+
+#royt .royt_source {
+  margin: 4px 0 2px 24px;
+  padding: 8px 10px;
+  background: var(--royt-bg-soft);
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 260px;
+  overflow: auto;
+}
+
+#royt .royt_replies {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--royt-border);
+}
+
+#royt .royt_replies:hover {
+  border-left-color: var(--royt-accent);
+}
+
+#royt .royt_comment_reply {
+  padding-top: 6px;
+}
+
+#royt .royt_collapsed > .royt_comment_main > .royt_comment_body,
+#royt .royt_collapsed > .royt_comment_main > .royt_comment_actions,
+#royt .royt_collapsed > .royt_comment_main > .royt_source,
+#royt .royt_collapsed > .royt_replies {
+  display: none;
+}
+
+#royt .royt_collapsed > .royt_comment_main > .royt_comment_meta {
+  opacity: 0.75;
+}
+
+#royt .royt_low_score {
+  opacity: 0.55;
+}
+
+#royt .royt_low_score:hover {
+  opacity: 1;
+}
+
+#royt .royt_deleted .royt_comment_body {
+  color: var(--royt-text-soft);
+  font-style: italic;
+}
+
+#royt .royt_more {
+  padding: 6px 0 6px 24px;
+}
+
+#royt .royt_load_more {
+  font-size: 12px;
+}
+
+#royt .royt_notice {
+  margin: 10px 18px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--royt-accent-soft);
+  color: var(--royt-text);
+  font-size: 13px;
+}
+
+#royt .royt_thread_footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 18px 14px;
+  border-top: 1px solid var(--royt-border);
+  color: var(--royt-text-soft);
+  font-size: 11.5px;
+}
+
+#royt .royt_footer_link {
+  margin-left: auto;
+}
+
+#royt .royt_status {
+  padding: 7px 18px;
+  background: var(--royt-bg-soft);
+  border-top: 1px solid var(--royt-border);
+  color: var(--royt-text-soft);
+  font-size: 11.5px;
+  min-height: 26px;
+}
+
+#royt .royt_status:empty {
+  display: none;
+}
+
+#royt .royt_comment_form {
+  margin: 8px 0 8px 24px;
+  padding: 10px;
+  border: 1px solid var(--royt-border);
+  border-radius: 8px;
+  background: var(--royt-bg-soft);
+}
+
+#royt .royt_textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 80px;
+  padding: 8px 10px;
+  border: 1px solid var(--royt-border);
+  border-radius: 6px;
+  background: var(--royt-bg);
+  color: var(--royt-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+#royt .royt_form_row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+#royt .royt_char_count {
+  margin-left: auto;
+  color: var(--royt-text-soft);
+  font-size: 11px;
+}
+
+#royt .royt_preview {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--royt-bg);
+  border: 1px dashed var(--royt-border);
+}
+
+#royt .royt_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 20px;
+}
+
+#royt .royt_modal {
+  width: min(440px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--royt-bg);
+  color: var(--royt-text);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+}
+
+#royt .royt_modal h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+#royt .royt_modal_hint {
+  margin: 0 0 12px;
+  color: var(--royt-text-soft);
+  font-size: 12px;
+}
+
+#royt .royt_radios {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+#royt .royt_radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+#royt .royt_input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--royt-border);
+  border-radius: 6px;
+  background: var(--royt-bg);
+  color: var(--royt-text);
+  font: inherit;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+#royt .royt_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 20px);
+  z-index: 2147483001;
+  max-width: min(520px, 90vw);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #323232;
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#royt .royt_toast_visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#royt .royt_toast[data-type="error"] {
+  background: #b3261e;
+}
+
+#royt .royt_diagnostics {
+  margin: 10px 18px 16px;
+  padding: 10px 12px;
+  border: 1px dashed var(--royt-border);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--royt-text-soft);
+}
+
+#royt .royt_diagnostics h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+#royt .royt_diagnostics ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+#royt.royt_busy {
+  cursor: progress;
+}
+
+#royt .royt_signin {
+  font-size: 12px;
+}
+
+/* The pill RoYT adds to YouTube's own comment area when Reddit comments are
+   hidden (per-channel preference "show YouTube first"). */
+.royt_show_reddit {
+  display: block;
+  margin: 0 0 16px;
+  padding: 9px 14px;
+  border: 1px solid #ff4500;
+  border-radius: 18px;
+  background: #fff1ec;
+  color: #c03a00;
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.royt_show_reddit:hover {
+  background: #ffe2d6;
+}
+
+.royt_fallback_notice {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  max-width: 380px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #323232;
+  color: #fff;
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.royt_fallback_notice.royt_visible {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  #royt .royt_brand_text {
+    display: none;
+  }
+
+  #royt .royt_bar {
+    gap: 8px;
+  }
+
+  #royt .royt_bar_right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #royt .royt_comment_body,
+  #royt .royt_comment_actions {
+    margin-left: 18px;
+  }
+
+  #royt .royt_error {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #royt .royt_error_image {
+    width: 64px;
+  }
+}

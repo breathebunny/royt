@@ -1,0 +1,30 @@
+
+> royt-fixed@3.0.0 test
+> node --test tests/unit/*.test.mjs
+
+✔ getVideoId understands every common YouTube URL shape (0.759916ms)
+✔ urlMatchesVideo rejects a different video (0.093792ms)
+✔ normalisePost validates and fills defaults (0.51475ms)
+✔ normaliseComments handles nesting, more markers and invalid rows (0.626542ms)
+✔ normaliseComments enforces the comment cap and reports truncation (0.130875ms)
+✔ sortComments supports top, new, old and controversial (0.47ms)
+✔ buildCommentTree keeps orphans visible (0.139041ms)
+✔ countRenderedComments ignores unloaded 'more' counts (0.089375ms)
+✔ parseRedditSearchHTML extracts only links to the requested video (12.808875ms)
+✔ parseRedditSearchHTML detects the login wall (2.452958ms)
+✔ sanitizeHTML strips active content and keeps safe formatting (4.472042ms)
+✔ formatRelativeTime is stable for a fixed clock (11.026958ms)
+✔ toEpochSeconds accepts seconds, milliseconds and ISO strings (0.056792ms)
+✔ grouping and sorting use the highest scoring post per subreddit (0.127584ms)
+✔ ueddit URLs are built from post permalinks (0.067083ms)
+✔ parseRedditThreadJSON normalises a Reddit response (0.273208ms)
+✔ parseRedditThreadJSON rejects malformed payloads (0.07275ms)
+✔ classifyError exposes codes for the UI (0.11675ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 475.909709

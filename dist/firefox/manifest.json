@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit on YouTube (RoYT)",
+  "short_name": "royt",
+  "description": "Adds Reddit comments to YouTube videos, with automatic mirror fallback when Reddit is unreachable.",
+  "version": "3.0.0",
+  "default_locale": "en_US",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.reddit.com/*",
+    "https://arctic-shift.photon-reddit.com/*",
+    "https://api.pullpush.io/*",
+    "https://*.ueddit.com/*",
+    "https://*.youtube.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "css": [
+        "royt/style.css"
+      ],
+      "js": [
+        "royt/snuownd.js",
+        "royt/util.js",
+        "royt/api.js",
+        "royt/ui.js",
+        "royt/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "royt/redditbroken.svg",
+        "royt/redditblocked.svg",
+        "royt/redditoverload.svg"
+      ],
+      "matches": [
+        "*://*.youtube.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "15f28b3a-c42b-463c-907a-e69d0eb2988a@jetpack",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "id": "bbb222",
+      "name": "t3_bbb222",
+      "subreddit": "mirrorsub",
+      "title": "Mirror thread for the same video",
+      "author": "mirror_user",
+      "score": 77,
+      "num_comments": 12,
+      "created_utc": 1704250000,
+      "permalink": "/r/mirrorsub/comments/bbb222/mirror_thread/",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "domain": "youtube.com",
+      "over_18": false,
+      "spoiler": false,
+      "link_flair_text": null,
+      "selftext": "",
+      "removed_by_category": null
+    },
+    {
+      "id": "wrong02",
+      "name": "t3_wrong02",
+      "subreddit": "wrongsub",
+      "title": "Wrong video",
+      "author": "someone",
+      "score": 500,
+      "num_comments": 2,
+      "created_utc": 1704250000,
+      "permalink": "/r/wrongsub/comments/wrong02/wrong/",
+      "url": "https://www.youtube.com/watch?v=ZZZZZZZZZZZ",
+      "domain": "youtube.com",
+      "over_18": false,
+      "spoiler": false,
+      "selftext": "",
+      "removed_by_category": null
+    }
+  ]
+}

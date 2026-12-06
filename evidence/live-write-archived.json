@@ -1,0 +1,29 @@
+{
+  "videoId": "dQw4w9WgXcQ",
+  "results": {
+    "commentId": "t1_gf4yhvt",
+    "archived": {
+      "isArchived": true,
+      "notice": "This thread is archived on Reddit. You can read it, but voting and replying are closed.",
+      "disabledVotes": 952
+    },
+    "voteCheck": {
+      "allDisabled": true,
+      "signInHint": ""
+    },
+    "saveBefore": "save",
+    "afterSave": {
+      "label": "unsave",
+      "toast": ""
+    },
+    "afterUnsave": {
+      "label": "save",
+      "toast": ""
+    },
+    "loadMore": {
+      "before": 476,
+      "after": 477,
+      "toast": ""
+    }
+  }
+}

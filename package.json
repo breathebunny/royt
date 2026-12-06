@@ -1,0 +1,21 @@
+{
+  "name": "royt-fixed",
+  "version": "3.0.0",
+  "description": "Reddit comments on YouTube \u2014 repaired and modernised",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:screens": "node tests/e2e/screenshots.mjs",
+    "test:legacy": "node tests/legacy/original-bugs.mjs",
+    "test:live": "node tests/e2e/live-shot.mjs",
+    "build": "node tools/build.mjs",
+    "lint:firefox": "npx --yes web-ext@latest lint --source-dir dist/firefox --self-hosted"
+  },
+  "author": "RoYT contributors",
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.2"
+  },
+  "private": true
+}

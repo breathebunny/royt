@@ -1,0 +1,8 @@
+{
+  "scenario": "mirror",
+  "state": "ready",
+  "source": "arctic",
+  "threads": 1,
+  "comments": 2,
+  "error": ""
+}
