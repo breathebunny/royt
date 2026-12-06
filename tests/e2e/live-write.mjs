@@ -1,4 +1,4 @@
-import { launch, getRoYTDebug, waitForState } from './lib.mjs';
+import { launch, getRoYTDebug, waitForState, redactUser } from './lib.mjs';
 import fs from 'node:fs';
 
 const args = Object.fromEntries(
@@ -86,6 +86,7 @@ await page.evaluate(() => {
   window.scrollTo(0, root.getBoundingClientRect().top + window.scrollY - 70);
 });
 await page.waitForTimeout(800);
+await redactUser(page);
 await page.screenshot({ path: shotPath, scale: 'css' });
 console.log('RESULTS', JSON.stringify(results, null, 1));
 if (jsonPath) fs.writeFileSync(jsonPath, JSON.stringify({ videoId, results }, null, 2));

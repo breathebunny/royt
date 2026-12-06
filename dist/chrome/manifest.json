@@ -13,9 +13,7 @@
     "https://arctic-shift.photon-reddit.com/*",
     "https://api.pullpush.io/*",
     "https://*.ueddit.com/*",
-    "https://*.youtube.com/*",
-    "http://127.0.0.1/*",
-    "http://localhost/*"
+    "https://*.youtube.com/*"
   ],
   "background": {
     "service_worker": "background.js"

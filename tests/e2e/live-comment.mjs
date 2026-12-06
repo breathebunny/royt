@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { launch, extensionWorker, getRoYTDebug, waitForState } from './lib.mjs';
+import { launch, extensionWorker, getRoYTDebug, waitForState, redactUser } from './lib.mjs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((value) => {
@@ -79,6 +79,7 @@ try {
     if (article) article.scrollIntoView({ block: 'center' });
   }, result.postedId);
   await page.waitForTimeout(500);
+  await redactUser(page);
   await page.screenshot({ path: shotPath, scale: 'css' });
 
   await page.locator(`#royt article[data-id="${result.postedId}"] > .royt_comment_main button[data-action="delete"]`).click();

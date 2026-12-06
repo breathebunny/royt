@@ -2,10 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { launch, extensionWorker, setStorage, getRoYTDebug } from './lib.mjs';
 import { createMockServer } from '../mock-server.mjs';
+import { buildTestExtension } from './test-extension.mjs';
 
 const server = createMockServer();
 await server.start();
-const { context } = await launch({ headless: true, profile: 'shots-' + Date.now(), viewport: { width: 1440, height: 1000 } });
+const { context } = await launch({
+  headless: true,
+  profile: 'shots-' + Date.now(),
+  viewport: { width: 1440, height: 1000 },
+  extensionPath: buildTestExtension(),
+});
 const worker = await extensionWorker(context);
 await setStorage(context, {
   'royt:endpoints': {

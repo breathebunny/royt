@@ -10,7 +10,7 @@
 | Chromium used by Playwright | 1255 (Chrome for Testing) |
 | Firefox | 157.0 |
 | web-ext | 10.9.0 |
-| Reddit session | live account `u/Sheeple9001` (cookies exported to `/tmp`; never committed) |
+| Reddit session | a live Reddit session (cookies exported to `/tmp`; never committed) |
 
 ## Automated tests
 
@@ -78,8 +78,17 @@ Scenarios:
 18. No uncaught page errors during the suite.
 
 `evidence/e2e-report.json` contains the machine-readable results. The same
-suite was run against the packaged `dist/chrome` directory
-(`evidence/e2e-report-dist-chrome.json`) and passed 18/18.
+suite was run against the packaged Chrome build:
+
+```bash
+npm run build
+ROYT_EXT_SOURCE=dist/chrome node tests/e2e/run.mjs
+```
+
+Both runs pass 18/18 (`evidence/e2e-report-source.json`,
+`evidence/e2e-report-dist-chrome.json`). The test runner adds localhost host
+permission to a temporary copy of the manifest; the shipped manifests do not
+request it.
 
 ## Live tests
 

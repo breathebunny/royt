@@ -1,169 +1,212 @@
-# Reddit on YouTube (RoYT) — fixed
+# Reddit on YouTube (RoYT)
 
-RoYT adds a Reddit comment section to YouTube watch pages. This repository is a
-reverse-engineered and repaired version of
-[`mustafakalash/royt`](https://github.com/mustafakalash/royt) (v2.4.5, Firefox
-WebExtension). The original extension no longer worked: its API host was
-retired, Reddit blocks anonymous JSON search, several YouTube selectors had
-moved, and its HTML "sanitiser" did not remove scripts.
+**Read the Reddit discussion of a YouTube video without leaving YouTube.**
 
-Version 3.0.0 has been rebuilt around what Reddit and YouTube actually expose
-today, with public-archive fallbacks and explicit error handling.
+RoYT is a community-maintained fork of
+[Mustafa Kalash's original extension](https://github.com/mustafakalash/royt).
+The original stopped working when Reddit changed its APIs and blocked
+unauthenticated JSON access. This version has been rebuilt against what Reddit
+and YouTube expose today, with public-archive fallbacks for signed-out readers
+and an explicit, visible error path for every failure.
 
-![RoYT running on a live YouTube video](evidence/live-auth-starwars.png)
+![RoYT showing Reddit comments on a YouTube page](evidence/live-auth-starwars.png)
 
-## What works
+## Features
 
-- Finds Reddit threads that link to the current YouTube video.
-- Shows one tab (or a subreddit picker) per subreddit, plus every thread in
-  that subreddit.
-- Renders the full comment tree with scores, flair, awards, edited markers,
-  NSFW/spoiler/archived badges, collapse/expand and sort controls.
-- Reads comments from Reddit when the browser is signed in, and from public
-  Reddit archives (Arctic Shift, then PullPush) when Reddit is unavailable or
-  the user is signed out.
-- Keeps Reddit write actions working with the existing Reddit session cookie:
-  vote, save/unsave, reply, edit, delete and report.
-- Expands "load more comments" placeholders.
-- Handles archived threads, rate limits, HTTP 403/404/429/5xx, timeouts,
-  malformed JSON, offline networks and YouTube SPA navigation.
+- Finds every Reddit thread that links to the current YouTube video.
+- One tab per subreddit (or a compact subreddit picker for very popular videos),
+  plus a thread selector when a subreddit has several posts.
+- Full comment tree with scores, author flair, awards, edited markers,
+  NSFW/spoiler/archived badges and collapse/expand.
+- Sort by confidence, top, new, controversial, old or Q&A.
+- Works signed in (Reddit data + voting, saving, replying, editing, deleting and
+  reporting) and signed out (read-only via public Reddit archives).
+- "Load more comments" support.
+- Archived threads are detected and shown as read-only with an explanation.
+- Per-channel display preference: show Reddit comments or YouTube comments by
+  default on a given channel.
 - Links every thread to its Reddit page and to the
   [ueddit.com](https://www.ueddit.com/) Redlib mirror.
-- Ships Chrome/Chromium and Firefox builds from the same source.
+- No telemetry, no analytics, no advertising.
 
 ## Install
 
-### Chrome / Edge / Chromium
+### Chrome, Edge or Brave
 
-1. Run `npm run build` (or use the checked-in `dist/` folder).
-2. Open `chrome://extensions`, enable **Developer mode**.
-3. Choose **Load unpacked** and select `dist/chrome/`.
+1. Download **`royt-chrome-3.0.0.zip`** from the
+   [latest release](https://github.com/breathebunny/royt/releases/latest).
+2. Unzip it. You should end up with a folder containing `manifest.json`.
+3. Open `chrome://extensions` (or `edge://extensions`).
+4. Turn on **Developer mode** in the top-right corner.
+5. Click **Load unpacked** and select the unzipped folder.
+6. Open any YouTube video and scroll to the comments.
 
-Or install the packaged `dist/royt-chrome-3.0.0.zip` (unzip first; Chrome
-requires an unpacked directory for development builds).
+Chrome does not install ZIP files directly; the extension must be loaded from
+the unzipped folder. A Chrome Web Store listing is not currently published.
 
 ### Firefox
 
-1. Run `npm run build`.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Choose **Load Temporary Add-on** and select `dist/firefox/manifest.json`.
+RoYT is unsigned, so Firefox installs it as a temporary add-on. It stays loaded
+until Firefox restarts.
 
-The Firefox build uses an event-page background script (Firefox's MV3
-implementation) and requires Firefox 142 or newer. `web-ext lint` reports zero
-errors and zero warnings for the Firefox build.
+1. Download **`royt-firefox-3.0.0.zip`** from the
+   [latest release](https://github.com/breathebunny/royt/releases/latest).
+2. Unzip it.
+3. Open `about:debugging#/runtime/this-firefox`.
+4. Click **Load Temporary Add-on…**.
+5. Select the `manifest.json` file inside the unzipped folder.
+6. Open a YouTube video and scroll to the comments.
+
+Requires **Firefox 142 or newer**. For a permanent, signed installation, the
+build must be signed by Mozilla:
+
+```bash
+npx web-ext sign --source-dir dist/firefox \
+  --api-key "$WEB_EXT_API_KEY" --api-secret "$WEB_EXT_API_SECRET"
+```
+
+Alternatively, use Firefox Developer Edition or Nightly with
+`xpinstall.signatures.required` set to `false` in `about:config`.
+
+### After installing
+
+The first visit may show a short loading state while RoYT asks Reddit for the
+threads. Click the gear button in the RoYT header to open settings. If you are
+signed in to Reddit in the same browser, RoYT can also vote, save and reply;
+otherwise it is read-only and uses public archives.
+
+## Usage
+
+- **Subreddit tabs / picker** — switch between communities discussing the video.
+- **Thread selector** — switch between multiple Reddit posts in one subreddit.
+- **Sort** — re-sorts the loaded comments; use Refresh to fetch the thread again.
+- **Reddit / Mirror** — open the current thread on Reddit or on ueddit.com.
+- **YouTube comments** — switch back to YouTube's own comment section and back.
+- **On this channel** — remember whether to show Reddit comments by default for
+  the current channel.
+- **Settings** — score thresholds, excluded subreddits, default sort, mirror
+  preference and request diagnostics.
 
 ## How it works
 
 ```
-YouTube watch page
-  └─ content script (royt/util.js, api.js, ui.js, main.js)
-       ├─ watches YouTube SPA navigation, finds the comments container
-       ├─ asks the background worker for Reddit data
-       └─ renders #royt above YouTube's comment list
+YouTube page
+  └─ content script
+       ├─ watches YouTube SPA navigation
+       ├─ finds the comments container
+       └─ renders #royt above YouTube's comments
 
-MV3 background worker (background.js)
-  ├─ host allow-list + request queue + rate limiting + retries + timeouts
-  ├─ response cache in chrome.storage.local
-  ├─ Reddit session cookies (the user's existing login)
-  └─ diagnostics for the error panel
+MV3 background worker
+  ├─ host allow-list, cookies, timeouts, retries, rate limits, cache
+  ├─ search: Reddit search HTML → Arctic Shift
+  ├─ thread: Reddit JSON → Arctic Shift → PullPush
+  └─ writes: Reddit's cookie session (vote, save, comment, edit, delete, report)
 ```
 
-Search order:
+Reading is attempted in this order:
 
-1. **Reddit search HTML** — `https://www.reddit.com/search/?q=url:"<videoId>"`.
-   Works when the browser has a Reddit session. Reddit's `search.json`
-   endpoint returns a 403 block page, but the server-rendered search page still
-   works and contains the same posts.
-2. **Arctic Shift** — `https://arctic-shift.photon-reddit.com/api/posts/search?url=...`.
-   No login required. Its `url` filter is a prefix match.
-3. **PullPush** — used as a comment fallback; its `url` search filter is not
-   honoured, so it is not a search source (see
-   [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md)).
+1. **Reddit search page** (`www.reddit.com/search/?q=url:"<videoId>"`) when a
+   Reddit session is available. Reddit's `search.json` endpoint returns a block
+   page, but the server-rendered search page still works.
+2. **Arctic Shift** (`arctic-shift.photon-reddit.com`) when signed out, when
+   Reddit is blocking the request, or when the user prefers mirrors.
 
-Thread order:
-
-1. **Reddit JSON** — `/r/<sub>/comments/<id>.json` with the browser's session.
-2. **Arctic Shift** — `/api/posts/ids` + `/api/comments/tree`.
-3. **PullPush** — `/reddit/search/comment/?link_id=...`.
-
-When the user is signed out, Reddit's JSON endpoints return a 403 HTML block
-page, so the archive sources are tried first. This is why RoYT works for
-anonymous users even when Reddit itself refuses the request.
-
-## Settings
-
-Open the extension's options page (gear button in the RoYT header) to configure:
-
-- Reddit or YouTube comments by default, with per-channel overrides from the
-  header toggle.
-- Score thresholds for posts and comments.
-- Excluded subreddits.
-- Default comment sort.
-- Prefer public mirrors even when signed in.
-- Show/hide request diagnostics.
+A thread is read from Reddit JSON first when signed in, then from Arctic Shift,
+then from PullPush. Signed-out readers start with Arctic Shift. If every source
+fails, the UI names each source it tried and offers retry, Reddit search,
+ueddit mirror and YouTube-comments actions.
 
 ## Permissions and privacy
 
 RoYT requests only:
 
-- `*.reddit.com` — thread JSON, search HTML, write APIs.
-- `arctic-shift.photon-reddit.com` and `api.pullpush.io` — public archives.
-- `*.ueddit.com` — mirror links (opened in a new tab, never fetched for data).
+- `*.reddit.com` — search, thread JSON and write actions.
+- `arctic-shift.photon-reddit.com` and `api.pullpush.io` — public Reddit
+  archives.
+- `*.ueddit.com` — only when you click a mirror link; no page is fetched for
+  data.
 - `*.youtube.com` — where the content script runs.
-- `127.0.0.1` / `localhost` — only for the automated test server.
 
-The Reddit session cookie is sent only to Reddit, by the extension background
-worker, using `credentials: "include"` and the host allow-list in
-`background.js`. No credentials are stored, logged, or sent anywhere else. RoYT
-does not collect analytics. See [PRIVACY.md](PRIVACY.md).
+If you are signed in to Reddit, RoYT's background worker reuses the browser's
+existing Reddit session cookie for Reddit requests. It never reads, stores or
+logs the cookie, and never sends it to another host. No password is requested.
+Preferences live in `chrome.storage.sync`; a small expiring response cache lives
+in `chrome.storage.local` and can be cleared from settings.
 
-## Development
+See [PRIVACY.md](PRIVACY.md) for the full policy.
+
+## Building from source
 
 ```bash
+git clone https://github.com/breathebunny/royt.git
+cd royt
 npm install
-npm test              # 18 unit tests (jsdom)
-npm run test:e2e      # 18 Playwright scenarios against a mock Reddit + mock YouTube
-npm run build         # dist/chrome + dist/firefox + zip files
-npm run lint:firefox  # web-ext lint (expects 0 errors / 0 warnings)
-npm run test:legacy   # reproduces the original extension's defects
+npm run build
 ```
 
-Live tests use the browser's real Reddit session. Export cookies to a local
-file (never commit it) and point `ROYT_COOKIES` at it:
+Outputs:
+
+```
+dist/chrome/                     unpacked Chrome/Chromium extension
+dist/firefox/                    unpacked Firefox extension
+dist/royt-chrome-3.0.0.zip       Chrome release archive
+dist/royt-firefox-3.0.0.zip      Firefox release archive
+```
+
+`npm run build` also writes `evidence/build.txt` with byte sizes and SHA-256
+hashes.
+
+## Testing
 
 ```bash
-ROYT_COOKIES=/tmp/reddit-cookies.json node tests/e2e/live-shot.mjs \
-  --video=dQw4w9WgXcQ --mode=auth --shot=/tmp/live.png
+npm test              # 18 unit tests
+npm run test:e2e      # 18 deterministic Playwright scenarios
+npm run test:legacy   # reproduces the original extension's defects
+npm run lint:firefox  # web-ext lint
 ```
 
-See [docs/TESTING.md](docs/TESTING.md) for the full test matrix and captured
-evidence.
+The browser suite runs the real extension against a local mock Reddit server and
+a mock YouTube page. It uses a temporary copy of the manifest with localhost
+host permission added; the shipped manifests do **not** request localhost. For
+the full test matrix, live-test instructions and captured evidence, see
+[docs/TESTING.md](docs/TESTING.md).
+
+## Troubleshooting
+
+- **"No Reddit threads found"** — the video may never have been posted to
+  Reddit. Try the Reddit search or ueddit search buttons in the panel.
+- **Signed out / read-only** — sign in at reddit.com and reload the YouTube tab.
+  Reddit's search page requires a session, so RoYT falls back to Arctic Shift.
+- **"Reddit is rate limiting RoYT"** — Arctic Shift has dynamic limits. Wait a
+  minute and press Retry.
+- **Voting/replying is disabled** — the thread is archived on Reddit; that is
+  read-only by Reddit's own rules.
+- **The mirror page shows a bot check** — the Redlib instances behind ueddit.com
+  use anti-bot challenges. Open the thread on Reddit instead.
+- **YouTube changed its comment area** — RoYT has selector fallbacks and will
+  re-mount after SPA navigation, but a major YouTube redesign may require an
+  update.
 
 ## Known limitations
 
-- Reddit search HTML requires a signed-in Reddit session. Signed-out users
-  depend on Arctic Shift, which is a free service with dynamic rate limits.
-- Redlib instances behind [ueddit.com](https://www.ueddit.com/) sit behind
-  anti-bot challenges (Anubis/Cloudflare), so they are used as human-facing
-  mirror links rather than a machine data source.
-- Archived Reddit threads are read-only: voting and replying are disabled and
-  the UI says so.
-- Reddit's legacy `morechildren` endpoint returns rendered HTML for accounts
-  using old Reddit; RoYT detects that shape and falls back to
-  `/r/<sub>/comments/<id>/z/<child>.json`.
-- The extension does not use OAuth. That would require registering a Reddit
-  application and storing a client secret; reusing the existing browser session
-  avoids that and matches how the original extension worked.
-- New Reddit UI can change its DOM without notice; all selectors have
-  fallbacks and missing containers produce a visible notice instead of a
-  silent failure.
+- Reddit search HTML works best for signed-in sessions; signed-out search is
+  served by the Arctic Shift archive.
+- Reddit sometimes blocks extension-origin API routes. RoYT avoids the blocked
+  `.json` suffix for `morechildren` and falls back to per-comment endpoints.
+- ueddit.com is a human-facing mirror link, not a machine data source.
+- The extension does not use OAuth; it relies on the existing Reddit browser
+  session, which is also what makes writes work without a separate login flow.
+- Firefox temporary installs do not survive a restart; permanent installation
+  requires Mozilla signing.
 
-## Credits
+## Credits and licence
 
-- Original extension and UI: [Mustafa Kalash](https://github.com/mustafakalash/royt) (MIT).
-- Markdown: [SnuOwnd](https://github.com/gamefreak/snuownd) (MIT).
-- Archives: [Arctic Shift](https://arctic-shift.photon-reddit.com),
+- Original extension and UI: [Mustafa Kalash](https://github.com/mustafakalash/royt), MIT.
+- Markdown: [SnuOwnd](https://github.com/gamefreak/snuownd), MIT.
+- Public archives: [Arctic Shift](https://arctic-shift.photon-reddit.com),
   [PullPush](https://api.pullpush.io).
 - Mirror: [ueddit.com](https://www.ueddit.com/), built on Redlib.
 
-Licensed under the MIT licence; see [LICENSE.md](LICENSE.md).
+This project is not affiliated with Reddit or YouTube. Licensed under the MIT
+licence; see [LICENSE.md](LICENSE.md). Changelog:
+[CHANGELOG.md](CHANGELOG.md).

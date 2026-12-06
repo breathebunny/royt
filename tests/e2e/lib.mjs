@@ -22,7 +22,8 @@ export function redditCookies() {
   }));
 }
 
-export async function launch({ headless = true, profile = 'default', withCookies = false, viewport } = {}) {
+export async function launch({ headless = true, profile = 'default', withCookies = false, viewport, extensionPath } = {}) {
+  const extension = extensionPath || EXTENSION_PATH;
   const userDataDir = `/tmp/royt-e2e-profile-${profile}`;
   const context = await chromium.launchPersistentContext(userDataDir, {
     headless,
@@ -30,8 +31,8 @@ export async function launch({ headless = true, profile = 'default', withCookies
     viewport: viewport || { width: 1440, height: 1000 },
     locale: 'en-US',
     args: [
-      `--disable-extensions-except=${EXTENSION_PATH}`,
-      `--load-extension=${EXTENSION_PATH}`,
+      `--disable-extensions-except=${extension}`,
+      `--load-extension=${extension}`,
     ],
   });
   if (withCookies) {
@@ -88,6 +89,28 @@ export async function waitForState(page, states, timeout = 60000) {
     { timeout }
   );
   return getRoYTDebug(page);
+}
+
+export async function redactUser(page, username = process.env.ROYT_REDACT_USERNAME) {
+  if (!username) return;
+  await page.evaluate((name) => {
+    const root = document.getElementById('royt');
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      if (node.nodeValue && node.nodeValue.includes(name)) {
+        node.nodeValue = node.nodeValue.split(name).join('redacted-user');
+      }
+    }
+    for (const element of root.querySelectorAll('[data-username]')) {
+      element.setAttribute('data-username', 'redacted-user');
+    }
+    for (const anchor of root.querySelectorAll('a[href*="/user/"]')) {
+      if (anchor.href.includes(name)) anchor.href = anchor.href.split(name).join('redacted-user');
+    }
+  }, username);
 }
 
 export function timestamp() {

@@ -1,6 +1,6 @@
 RoYT API / DOM investigation matrix
 Date: 2026-12-06 (Asia/Hong_Kong)
-Browser: Playwright Chromium 1255 (Chrome for Testing) + extension worker, session of u/Sheeple9001
+Browser: Playwright Chromium 1255 (Chrome for Testing) + extension worker, session of u/redacted-user
 Caveat: Reddit's edge behaviour varies by IP, session and time. Re-run the probes if a result differs.
 
 REDDIT

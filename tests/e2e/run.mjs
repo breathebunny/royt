@@ -1,12 +1,19 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { launch, extensionWorker, setStorage } from './lib.mjs';
+import { buildTestExtension } from './test-extension.mjs';
 import { createMockServer } from '../mock-server.mjs';
 
 const server = createMockServer();
 const port = await server.start();
 
-const { context } = await launch({ headless: true, profile: 'mock-' + Date.now(), viewport: { width: 1440, height: 1000 } });
+const testExtension = buildTestExtension();
+const { context } = await launch({
+  headless: true,
+  profile: 'mock-' + Date.now(),
+  viewport: { width: 1440, height: 1000 },
+  extensionPath: testExtension,
+});
 const worker = await extensionWorker(context);
 
 await setStorage(context, {

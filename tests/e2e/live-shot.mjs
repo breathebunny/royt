@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { launch, extensionWorker, setStorage, waitForState } from './lib.mjs';
+import { launch, extensionWorker, setStorage, waitForState, redactUser } from './lib.mjs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((value) => {
@@ -35,6 +35,7 @@ await page.evaluate(() => {
   if (root) window.scrollTo(0, root.getBoundingClientRect().top + window.scrollY - 70);
 });
 await page.waitForTimeout(800);
+await redactUser(page);
 fs.mkdirSync(shot.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 await page.screenshot({ path: shot, scale: 'css' });
 const visible = await page.evaluate(() => {
