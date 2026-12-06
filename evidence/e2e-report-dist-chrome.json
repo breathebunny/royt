@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-06T12:31:30.492Z",
+  "when": "2026-12-06T12:47:37.766Z",
   "results": [
     {
       "name": "happy path renders Reddit threads and comments",
@@ -42,6 +42,10 @@
       "ok": true
     },
     {
+      "name": "report dialog sends a report to Reddit",
+      "ok": true
+    },
+    {
       "name": "SPA navigation tears down and reloads for the new video",
       "ok": true
     },
@@ -55,6 +59,10 @@
     },
     {
       "name": "preferMirror uses Arctic Shift even when signed in",
+      "ok": true
+    },
+    {
+      "name": "settings gear opens the options page",
       "ok": true
     },
     {

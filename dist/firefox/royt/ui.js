@@ -754,8 +754,8 @@
         if (state.thread.totalComments) bits.push(state.thread.totalComments + " comments loaded");
         if (state.identity) bits.push("signed in as u/" + state.identity.name);
         else bits.push("signed out \u2014 read-only mirror");
-        if (state.attempts && state.attempts.some((attempt) => attempt.ok)) {
-          bits.push("fallbacks: " + formatAttempts(state.attempts));
+        if (state.attempts && state.attempts.some((attempt) => !attempt.ok)) {
+          bits.push("source attempts: " + formatAttempts(state.attempts));
         }
         this.statusLine.appendChild(h("span", {}, bits.join("  \u00b7  ")));
       } else if (state.phase === "loading-search" || state.phase === "loading-thread") {
@@ -970,7 +970,10 @@
       });
       this.reportOverlay = overlay;
       const firstRadio = overlay.querySelector("input[type=radio]");
-      if (firstRadio) firstRadio.focus();
+      if (firstRadio) {
+        firstRadio.checked = true;
+        firstRadio.focus();
+      }
     }
 
     closeReportDialog() {
@@ -1015,6 +1018,11 @@
     onClick(event) {
       const trigger = event.target.closest("[data-action]");
       if (!trigger || !this.root.contains(trigger)) return;
+      /* Forms, selects and inputs own their change/submit events.  Without
+         this guard a click on a submit button also bubbles to the enclosing
+         form's data-action, producing duplicate requests (and empty report
+         reasons). */
+      if (["FORM", "SELECT", "INPUT", "TEXTAREA"].includes(trigger.tagName)) return;
       const action = trigger.dataset.action;
       if (trigger.tagName === "A") event.preventDefault();
       if (action === "toggle-comment") {

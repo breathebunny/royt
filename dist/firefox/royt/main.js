@@ -536,9 +536,9 @@
           return;
         case "open-options":
           try {
-            chrome.runtime.openOptionsPage();
+            await api.openOptions();
           } catch (error) {
-            window.open(chrome.runtime.getURL("options/options.html"), "_blank");
+            this.ui.toast("Could not open settings: " + error.message, "error");
           }
           return;
         case "open-reddit":
@@ -715,12 +715,16 @@
       try {
         await api.deleteThing(thingName);
         const found = this.findComment(thingName);
+        const removedCount = found ? 1 + util.countRenderedComments(found.node.replies) : 1;
         if (found) this.removeNode(found);
         this.ui.removeCommentElement(thingName);
         if (this.state.thread) {
-          this.state.thread.totalComments = Math.max(0, this.state.thread.totalComments - 1);
+          this.state.thread.totalComments = Math.max(0, this.state.thread.totalComments - removedCount);
           if (this.state.thread.post) {
-            this.state.thread.post.num_comments = Math.max(0, this.state.thread.post.num_comments - 1);
+            this.state.thread.post.num_comments = Math.max(
+              0,
+              this.state.thread.post.num_comments - removedCount
+            );
           }
         }
         this.ui.refreshCounts();
@@ -801,8 +805,12 @@
         }
         this.ui.appendReplies(data.parent, comments);
         if (this.state.thread) {
-          this.state.thread.totalComments += comments.length;
-          if (this.state.thread.post) this.state.thread.post.num_comments += comments.length;
+          const addedCount = comments.reduce(
+            (sum, comment) => sum + 1 + util.countRenderedComments(comment.replies),
+            0
+          );
+          this.state.thread.totalComments += addedCount;
+          if (this.state.thread.post) this.state.thread.post.num_comments += addedCount;
         }
         this.ui.refreshCounts();
       } catch (error) {

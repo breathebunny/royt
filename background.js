@@ -526,6 +526,22 @@ async function handleMessage(message) {
     };
   }
 
+  if (message.type === "royt:open-options") {
+    try {
+      if (chrome.runtime.openOptionsPage) {
+        await chrome.runtime.openOptionsPage();
+      } else {
+        chrome.tabs.create({ url: chrome.runtime.getURL("options/options.html") });
+      }
+      return { ok: true };
+    } catch (error) {
+      return {
+        ok: false,
+        error: { code: "OPTIONS", message: "Could not open the RoYT settings page: " + error.message },
+      };
+    }
+  }
+
   if (message.type === "royt:diag") {
     return { ok: true, entries: diagnostics.slice().reverse() };
   }

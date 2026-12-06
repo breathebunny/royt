@@ -39,7 +39,7 @@ Coverage:
 
 Output saved in `evidence/unit-tests.txt`.
 
-### Deterministic browser tests — 16/16
+### Deterministic browser tests — 18/18
 
 ```bash
 npm run test:e2e
@@ -72,8 +72,10 @@ Scenarios:
 13. Per-channel toggle persists `channelDisplayActions` and hides Reddit.
 14. `preferMirror` uses Arctic Shift even when signed in and makes no Reddit
     search request.
-15. Options page renders, saves settings and clears the cache.
-16. No uncaught page errors during the suite.
+15. Report dialog sends exactly one report with the selected reason.
+16. Settings gear opens the options page.
+17. Options page renders, saves settings and clears the cache.
+18. No uncaught page errors during the suite.
 
 `evidence/e2e-report.json` contains the machine-readable results.
 
@@ -157,7 +159,7 @@ verified to install the same codebase; its MV3 event page uses
 | `evidence/live-archived.png` | archived thread notice and disabled voting |
 | `evidence/live-write-starwars.png` | recent thread after write round-trips |
 | `evidence/live-error.png` | live error panel with source attempts |
-| `evidence/live-comment-posted.png` | a real comment posted through RoYT, then deleted |
+| `evidence/live-comment-posted.png` | a real comment posted and edited through RoYT, then deleted |
 | `evidence/mock-happy.png` | deterministic happy path (`r/testsub`, nested replies) |
 | `evidence/mock-mirror.png` | mirror fallback |
 | `evidence/mock-empty.png` | no-threads state |

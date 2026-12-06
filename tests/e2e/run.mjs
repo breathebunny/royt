@@ -320,6 +320,22 @@ await test('vote and save round-trips send the right Reddit API calls', async ()
   await page.close();
 });
 
+await test('report dialog sends a report to Reddit', async () => {
+  server.reset('happy');
+  await clearCache();
+  const page = await openPage('dQw4w9WgXcQ');
+  await waitForState(page, ['ready', 'error', 'empty']);
+  await page.locator('#royt article[data-id="t1_c1"] > .royt_comment_main button[data-action="report"]').click();
+  await page.waitForSelector('#royt .royt_overlay');
+  await page.locator('#royt .royt_overlay button[type="submit"]').click();
+  const reports = await waitForRequest((request) => request.path === '/api/report');
+  assert.match(reports[0].body, /thing_id=t1_c1/);
+  assert.match(reports[0].body, /reason=spam/);
+  await page.waitForFunction(() => !document.querySelector('#royt .royt_overlay'));
+  assert.match(await page.locator('#royt .royt_toast').innerText(), /Report sent/);
+  await page.close();
+});
+
 await test('SPA navigation tears down and reloads for the new video', async () => {
   server.reset('happy');
   await clearCache();
@@ -410,6 +426,21 @@ await test('preferMirror uses Arctic Shift even when signed in', async () => {
   assert.equal(redditSearchCalls.length, 0);
   await page.close();
   await setSyncStorage({ preferMirror: false });
+});
+
+await test('settings gear opens the options page', async () => {
+  server.reset('happy');
+  await clearCache();
+  const page = await openPage('dQw4w9WgXcQ');
+  await waitForState(page, ['ready', 'error', 'empty']);
+  const popupPromise = context.waitForEvent('page', { timeout: 10000 });
+  await page.locator('#royt button[data-action="open-options"]').click();
+  const popup = popupPromise ? await popupPromise : null;
+  assert.ok(popup, 'options page did not open');
+  await popup.waitForLoadState('domcontentloaded');
+  assert.match(popup.url(), /options\/options\.html$/);
+  await popup.close();
+  await page.close();
 });
 
 await test('options page renders, saves and clears cache', async () => {

@@ -30,7 +30,7 @@ A ground-up repair of RoYT 2.4.5 for the current Reddit and YouTube.
 
 ### Added
 
-- 18 unit tests, 16 deterministic Playwright scenarios and a live test harness.
+- 18 unit tests, 18 deterministic Playwright scenarios and a live test harness.
 - `docs/REVERSE_ENGINEERING.md`, `docs/FIXES.md`, `docs/TESTING.md` and
   `evidence/` captures.
 - `npm run build`, `npm run lint:firefox`, `npm run test:legacy`.

@@ -2,24 +2,24 @@
 > royt-fixed@3.0.0 test
 > node --test tests/unit/*.test.mjs
 
-✔ getVideoId understands every common YouTube URL shape (0.739667ms)
-✔ urlMatchesVideo rejects a different video (0.099833ms)
-✔ normalisePost validates and fills defaults (0.549875ms)
-✔ normaliseComments handles nesting, more markers and invalid rows (0.338833ms)
-✔ normaliseComments enforces the comment cap and reports truncation (0.11325ms)
-✔ sortComments supports top, new, old and controversial (0.4705ms)
-✔ buildCommentTree keeps orphans visible (0.133959ms)
-✔ countRenderedComments ignores unloaded 'more' counts (0.082667ms)
-✔ parseRedditSearchHTML extracts only links to the requested video (12.449375ms)
-✔ parseRedditSearchHTML detects the login wall (1.865792ms)
-✔ sanitizeHTML strips active content and keeps safe formatting (4.327292ms)
-✔ formatRelativeTime is stable for a fixed clock (11.012ms)
-✔ toEpochSeconds accepts seconds, milliseconds and ISO strings (0.053875ms)
-✔ grouping and sorting use the highest scoring post per subreddit (0.124958ms)
-✔ ueddit URLs are built from post permalinks (0.064917ms)
-✔ parseRedditThreadJSON normalises a Reddit response (0.272375ms)
-✔ parseRedditThreadJSON rejects malformed payloads (0.069334ms)
-✔ classifyError exposes codes for the UI (0.074041ms)
+✔ getVideoId understands every common YouTube URL shape (0.818084ms)
+✔ urlMatchesVideo rejects a different video (0.095666ms)
+✔ normalisePost validates and fills defaults (0.546125ms)
+✔ normaliseComments handles nesting, more markers and invalid rows (0.3915ms)
+✔ normaliseComments enforces the comment cap and reports truncation (0.120166ms)
+✔ sortComments supports top, new, old and controversial (0.45825ms)
+✔ buildCommentTree keeps orphans visible (0.140125ms)
+✔ countRenderedComments ignores unloaded 'more' counts (0.084292ms)
+✔ parseRedditSearchHTML extracts only links to the requested video (12.765917ms)
+✔ parseRedditSearchHTML detects the login wall (2.946167ms)
+✔ sanitizeHTML strips active content and keeps safe formatting (4.359083ms)
+✔ formatRelativeTime is stable for a fixed clock (11.052875ms)
+✔ toEpochSeconds accepts seconds, milliseconds and ISO strings (0.059042ms)
+✔ grouping and sorting use the highest scoring post per subreddit (0.127958ms)
+✔ ueddit URLs are built from post permalinks (0.068542ms)
+✔ parseRedditThreadJSON normalises a Reddit response (0.276833ms)
+✔ parseRedditThreadJSON rejects malformed payloads (0.074041ms)
+✔ classifyError exposes codes for the UI (0.077125ms)
 ℹ tests 18
 ℹ suites 0
 ℹ pass 18
@@ -27,4 +27,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 454.122042
+ℹ duration_ms 443.162583

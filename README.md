@@ -122,7 +122,7 @@ does not collect analytics. See [PRIVACY.md](PRIVACY.md).
 ```bash
 npm install
 npm test              # 18 unit tests (jsdom)
-npm run test:e2e      # 16 Playwright scenarios against a mock Reddit + mock YouTube
+npm run test:e2e      # 18 Playwright scenarios against a mock Reddit + mock YouTube
 npm run build         # dist/chrome + dist/firefox + zip files
 npm run lint:firefox  # web-ext lint (expects 0 errors / 0 warnings)
 npm run test:legacy   # reproduces the original extension's defects

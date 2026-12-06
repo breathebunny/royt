@@ -830,6 +830,17 @@
     );
   }
 
+  async function openOptions() {
+    const response = await sendMessage({ type: "royt:open-options" }, 10000);
+    if (!response || !response.ok) {
+      throw new RoYTError(
+        (response && response.error && response.error.code) || "OPTIONS",
+        (response && response.error && response.error.message) || "Could not open the RoYT settings page."
+      );
+    }
+    return true;
+  }
+
   async function diagnostics() {
     try {
       return await sendMessage({ type: "royt:diag" }, 10000);
@@ -854,6 +865,7 @@
     deleteThing,
     reportThing,
     diagnostics,
+    openOptions,
     searchRedditHTML,
     searchArctic,
     fetchRedditThread,
