@@ -2,7 +2,7 @@
 
 RoYT Reloaded adds the Reddit discussion of a YouTube video directly to the
 watch page. This release renames the fork, fixes the AMO packaging issues, and
-prepares official Firefox and Chrome distribution.
+prepares the official Firefox listing. Chrome remains an unpacked release.
 
 ### Changed
 
