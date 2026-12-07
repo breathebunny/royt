@@ -69,7 +69,7 @@ update manifest is hosted and referenced with
 ### Listed submission
 
 1. Open <https://addons.mozilla.org/developers/addon/submit/agreement>.
-2. Upload `dist/royt-reloaded-firefox-3.1.0.zip`.
+2. Upload `dist/royt-reloaded-firefox-3.1.1.zip`.
 3. Choose **On AMO** (listed).
 4. Fill listing:
    - Name: `RoYT Reloaded`

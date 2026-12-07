@@ -10,7 +10,7 @@
 - **Category:** Social & Communication
 - **Tags/keywords:** reddit, youtube, comments, social
 
-## Summary (Chrome Web Store, max 132 characters)
+## Summary (max 132 characters)
 
 Read Reddit comments on YouTube videos. Works signed in or signed out with public archive fallbacks.
 
