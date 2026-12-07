@@ -95,6 +95,17 @@ registration fee, and the owner chose not to pay it. The Chrome build remains a
 manual **Load unpacked** install; do not promise a Chrome Web Store listing in
 the README or release notes.
 
+## Submission status (2026-12-07)
+
+- AMO listed version **3.1.1** submitted; status **Awaiting Review**.
+- AMO unlisted version **3.1.0** submitted for a signed XPI; status
+  **Awaiting Review**.
+- GitHub releases: **v3.1.1** with Chrome and Firefox ZIPs.
+- Signed Firefox XPI: **pending AMO review/signing**. Download it from the AMO
+  Developer Hub and attach it to the v3.1.1 release as
+  `royt-reloaded-firefox-3.1.1.xpi` when available.
+- Chrome Web Store: **skipped** by owner (one-time developer fee).
+
 ## Post-approval
 
 - Add the live AMO URL to `README.md`, replace the "listing in review" text,
