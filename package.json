@@ -1,7 +1,7 @@
 {
-  "name": "royt-fixed",
-  "version": "3.0.0",
-  "description": "Reddit comments on YouTube \u2014 repaired and modernised",
+  "name": "royt-reloaded",
+  "version": "3.1.0",
+  "description": "RoYT Reloaded \u2014 Reddit comments on YouTube",
   "scripts": {
     "test": "node --test tests/unit/*.test.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
@@ -12,7 +12,7 @@
     "lint:firefox": "npx --yes web-ext@latest lint --source-dir dist/firefox --self-hosted"
   },
   "author": "RoYT contributors",
-  "license": "MIT",
+  "license": "BSD-3-Clause",
   "devDependencies": {
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2"

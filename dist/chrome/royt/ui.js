@@ -95,7 +95,7 @@
         "div",
         { class: "royt_brand" },
         h("span", { class: "royt_brand_mark", attrs: { "aria-hidden": "true" } }, "R"),
-        h("span", { class: "royt_brand_text" }, "Reddit on YouTube")
+        h("span", { class: "royt_brand_text" }, "RoYT Reloaded")
       );
 
       const actions = h(

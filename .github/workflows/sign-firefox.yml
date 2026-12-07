@@ -1,0 +1,42 @@
+name: Sign Firefox add-on
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+
+      - name: Sign the Firefox build with AMO
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+        run: |
+          npx web-ext sign \
+            --channel unlisted \
+            --source-dir dist/firefox \
+            --artifacts-dir artifacts \
+            --api-key "$WEB_EXT_API_KEY" \
+            --api-secret "$WEB_EXT_API_SECRET"
+
+      - name: Attach the signed XPI to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          XPI=$(find artifacts -name '*.xpi' | head -1)
+          test -n "$XPI"
+          cp "$XPI" "royt-reloaded-firefox-${VERSION}.xpi"
+          gh release upload "${GITHUB_REF_NAME}" "royt-reloaded-firefox-${VERSION}.xpi" --clobber

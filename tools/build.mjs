@@ -48,8 +48,8 @@ function zipDirectory(directory, zipPath) {
 fs.mkdirSync(dist, { recursive: true });
 const chromeDir = copyTarget("chrome");
 const firefoxDir = copyTarget("firefox");
-const chromeZip = zipDirectory(chromeDir, path.join(dist, `royt-chrome-${version}.zip`));
-const firefoxZip = zipDirectory(firefoxDir, path.join(dist, `royt-firefox-${version}.zip`));
+const chromeZip = zipDirectory(chromeDir, path.join(dist, `royt-reloaded-chrome-${version}.zip`));
+const firefoxZip = zipDirectory(firefoxDir, path.join(dist, `royt-reloaded-firefox-${version}.zip`));
 
 const report = [
   `RoYT ${version} build (${new Date().toISOString()})`,

@@ -1,18 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Reddit on YouTube (RoYT)",
-  "short_name": "royt",
-  "description": "Adds Reddit comments to YouTube videos, with automatic mirror fallback when Reddit is unreachable.",
-  "version": "3.0.0",
+  "name": "RoYT Reloaded",
+  "short_name": "RoYT",
+  "description": "Reddit comments on YouTube, rebuilt with archive fallbacks and error handling.",
+  "version": "3.1.0",
   "default_locale": "en_US",
   "permissions": [
     "storage"
   ],
   "host_permissions": [
-    "https://*.reddit.com/*",
+    "https://www.reddit.com/*",
     "https://arctic-shift.photon-reddit.com/*",
     "https://api.pullpush.io/*",
-    "https://*.ueddit.com/*",
     "https://*.youtube.com/*"
   ],
   "background": {

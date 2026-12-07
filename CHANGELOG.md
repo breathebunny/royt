@@ -1,5 +1,29 @@
 # Changelog
 
+## 3.1.0 — 2026-12-07
+
+Public release as **RoYT Reloaded**, a distinct fork of the original extension.
+
+### Changed
+
+- Renamed the extension to **RoYT Reloaded**.
+- New Firefox add-on ID: `royt-reloaded@breathebunny.com`.
+- License corrected to **BSD-3-Clause**, matching `LICENSE.md` and upstream.
+- Firefox data collection declaration now lists `browsingActivity` and
+  `websiteContent` (Reddit session cookies) instead of `none`.
+- Narrowed host permissions: `https://www.reddit.com/*`, the two archive hosts,
+  and YouTube. Removed the unused ueddit host permission and test-only
+  localhost permissions from shipped builds.
+- Store assets, AMO/Chrome listing copy and a signing workflow added.
+
+### Fixed
+
+- Settings gear now opens the options page through the background worker.
+- Click handling no longer duplicates form submissions (report dialog) or
+  select-driven actions.
+- Comment counts and status line stay in sync after posting, deleting and
+  loading more comments.
+
 ## 3.0.0 — 2026-12-06
 
 A ground-up repair of RoYT 2.4.5 for the current Reddit and YouTube.
