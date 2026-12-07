@@ -3,7 +3,7 @@
   "name": "RoYT Reloaded",
   "short_name": "RoYT",
   "description": "Reddit comments on YouTube, rebuilt with archive fallbacks and error handling.",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "default_locale": "en_US",
   "permissions": [
     "storage"

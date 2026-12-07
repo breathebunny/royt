@@ -1,6 +1,6 @@
 {
   "name": "royt-reloaded",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "RoYT Reloaded \u2014 Reddit comments on YouTube",
   "scripts": {
     "test": "node --test tests/unit/*.test.mjs",

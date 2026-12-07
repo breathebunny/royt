@@ -1,4 +1,4 @@
-## RoYT Reloaded 3.1.0
+## RoYT Reloaded 3.1.1
 
 RoYT Reloaded adds the Reddit discussion of a YouTube video directly to the
 watch page. This release renames the fork, fixes the AMO packaging issues, and
@@ -20,8 +20,8 @@ prepares official Firefox and Chrome distribution.
 **Firefox:** install the signed `.xpi` from this release via Add-ons and themes
 → Install Add-on From File, or use the Mozilla Add-ons listing once approved.
 
-**Chrome:** unzip `royt-reloaded-chrome-3.1.0.zip` and use Load unpacked until
-the Chrome Web Store listing is live.
+**Chrome:** unzip `royt-reloaded-chrome-3.1.1.zip` and use Load unpacked.
+There is no Chrome Web Store listing.
 
 ### Verification
 

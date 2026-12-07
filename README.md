@@ -9,7 +9,7 @@ unauthenticated JSON access. RoYT Reloaded is rebuilt for the current Reddit and
 YouTube, works signed in or signed out, and tells you exactly what failed when a
 source does not answer.
 
-![RoYT Reloaded showing Reddit comments on a YouTube page](evidence/live-auth-starwars-3.1.0.png)
+![RoYT Reloaded showing Reddit comments on a YouTube page](evidence/live-auth-starwars-3.1.1.png)
 
 ## Features
 
@@ -31,9 +31,9 @@ source does not answer.
 
 ## Install
 
-> Store listings are being prepared. Until they are live, use the release
-> assets below. The Firefox signed XPI can be installed permanently; the Chrome
-> release currently requires Load unpacked.
+> Firefox is available from Mozilla Add-ons (listing in review) and as a signed
+> XPI release asset. Chrome/Edge/Brave use the unpacked release; RoYT Reloaded
+> is not published on the Chrome Web Store.
 
 ### Firefox (142 or newer)
 
@@ -42,7 +42,7 @@ source does not answer.
 
 **Permanent install from the release:**
 
-1. Download **`royt-reloaded-firefox-3.1.0.xpi`** from the
+1. Download **`royt-reloaded-firefox-3.1.1.xpi`** from the
    [latest release](https://github.com/breathebunny/royt/releases/latest).
    If the signed `.xpi` is not attached yet, use the temporary method below.
 2. Open Firefox's **Add-ons and themes** (`Ctrl+Shift+A` / `Cmd+Shift+A`).
@@ -51,7 +51,7 @@ source does not answer.
 
 **Temporary fallback (no permanent install):**
 
-1. Download and unzip **`royt-reloaded-firefox-3.1.0.zip`**.
+1. Download and unzip **`royt-reloaded-firefox-3.1.1.zip`**.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on…** and select `manifest.json`.
 4. The extension is removed when Firefox restarts.
@@ -62,12 +62,12 @@ listing.
 
 ### Chrome, Edge or Brave
 
-**After the Chrome Web Store listing is approved:** install in one click from
-the Chrome Web Store.
+RoYT Reloaded is distributed for Chrome as an unpacked extension. There is no
+Chrome Web Store listing.
 
-**Until then — Load unpacked:**
+**Install:**
 
-1. Download **`royt-reloaded-chrome-3.1.0.zip`** from the
+1. Download **`royt-reloaded-chrome-3.1.1.zip`** from the
    [latest release](https://github.com/breathebunny/royt/releases/latest).
 2. Unzip it. The folder must contain `manifest.json`.
 3. Open `chrome://extensions` (or `edge://extensions`).
@@ -75,8 +75,8 @@ the Chrome Web Store.
 5. Click **Load unpacked** and select the unzipped folder.
 6. Open any YouTube video and scroll to the comments.
 
-Chrome does not install ZIP files directly. A Chrome Web Store listing is not
-yet published.
+Chrome does not install ZIP files directly. If you prefer a one-click install,
+use Firefox and the Mozilla Add-ons listing.
 
 ## Usage
 
@@ -155,8 +155,8 @@ Outputs:
 ```
 dist/chrome/                                  unpacked Chrome/Chromium extension
 dist/firefox/                                 unpacked Firefox extension
-dist/royt-reloaded-chrome-3.1.0.zip           Chrome release archive
-dist/royt-reloaded-firefox-3.1.0.zip          Firefox release archive
+dist/royt-reloaded-chrome-3.1.1.zip           Chrome release archive
+dist/royt-reloaded-firefox-3.1.1.zip          Firefox release archive
 ```
 
 `npm run build` also writes `evidence/build.txt` with sizes and SHA-256 hashes.
@@ -206,8 +206,8 @@ host permission added; the shipped manifests do not request localhost. See
   session, which is also what makes writes work without a separate login flow.
 - Firefox temporary installs do not survive a restart; permanent installation
   requires the signed XPI or the AMO listing.
-- Chrome installation currently requires Load unpacked until the Chrome Web
-  Store listing is published.
+- Chrome installation requires Load unpacked; RoYT Reloaded is not published on
+  the Chrome Web Store.
 
 ## Credits and licence
 

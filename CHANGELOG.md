@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1 — 2026-12-07
+
+AMO listing build. No functional changes from 3.1.0.
+
 ## 3.1.0 — 2026-12-07
 
 Public release as **RoYT Reloaded**, a distinct fork of the original extension.
