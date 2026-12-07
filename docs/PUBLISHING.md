@@ -30,9 +30,9 @@ npm run lint:firefox
 
 Artifacts:
 
-- `dist/royt-reloaded-chrome-3.1.0.zip` — Chrome Web Store upload.
-- `dist/royt-reloaded-firefox-3.1.0.zip` — AMO upload (unsigned).
-- `royt-reloaded-firefox-3.1.0.xpi` — signed output from `web-ext sign` or the
+- `dist/royt-reloaded-chrome-3.1.1.zip` — Chrome release archive (manual Load unpacked).
+- `dist/royt-reloaded-firefox-3.1.1.zip` — AMO upload (unsigned).
+- `royt-reloaded-firefox-3.1.1.xpi` — signed output from `web-ext sign` or the
   AMO listing; attach to the GitHub release.
 
 ## Firefox Add-ons (AMO)
@@ -90,44 +90,15 @@ manual review.
 
 ## Chrome Web Store
 
-1. Register a Chrome Web Store developer account (one-time fee) at
-   <https://chrome.google.com/webstore/devconsole>.
-2. Set the public publisher name to `breathebunny` and contact email to
-   `info@breathebunny.com`.
-3. Upload `dist/royt-reloaded-chrome-3.1.0.zip`.
-4. Listing:
-   - Name: `RoYT Reloaded`
-   - Summary: the 132-character summary in `store-assets/listing.md`.
-   - Category: Social & Communication.
-   - Language: English (United States).
-   - Screenshot: `store-assets/screenshot-1.png`.
-   - Icon: `store-assets/icon-128.png`.
-   - Homepage: the repository URL.
-   - Support email: `info@breathebunny.com`.
-5. Privacy practices:
-   - Single purpose: add Reddit comments to YouTube watch pages.
-   - Host permission justification: Reddit for threads/writes, Arctic Shift and
-     PullPush for public archive fallback, YouTube for the content script.
-   - Remote code: **No**.
-   - Data usage: website content (public Reddit comments), web history/browsing
-     activity (video id), authentication information (existing Reddit session
-     cookie used only for Reddit requests).
-   - Certify the data is not sold, not used for advertising, and not used for
-     creditworthiness.
-   - Privacy policy URL: the URL above.
-6. Provide test instructions:
-   - Open https://www.youtube.com/watch?v=dQw4w9WgXcQ and scroll to comments.
-   - Signed out: Arctic Shift mirror data should appear.
-   - Signed in to Reddit: Reddit data and write controls should appear.
-7. Submit for review.
-
-Google's documented timing: most reviews finish in a few days, but can take up
-to a few weeks, especially for new extensions and broad host permissions.
+**Skipped by owner.** The Chrome Web Store charges a one-time developer
+registration fee, and the owner chose not to pay it. The Chrome build remains a
+manual **Load unpacked** install; do not promise a Chrome Web Store listing in
+the README or release notes.
 
 ## Post-approval
 
-- Add the live AMO URL and Chrome Web Store URL to `README.md`, replace the
-  "until the listing is live" text, and publish a fresh GitHub release note.
+- Add the live AMO URL to `README.md`, replace the "listing in review" text,
+  and publish a fresh GitHub release note.
 - Download the signed AMO XPI and attach it to the GitHub release if the Actions
   workflow did not.
 - Verify the installed extension's name, version, permissions and store links.
