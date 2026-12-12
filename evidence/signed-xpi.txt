@@ -1,0 +1,7 @@
+AMO listing: https://addons.mozilla.org/firefox/addon/royt-reloaded/
+AMO version: 3.1.1
+Signed XPI: dist/royt-reloaded-firefox-3.1.1.xpi
+Size: 261915 bytes
+SHA-256: cb000bdbe50678ee3b1834fc8ac879f5f2d2b8e316176f9afc4563bfa44f1611
+Signature: META-INF/mozilla.rsa + META-INF/cose.sig (Mozilla-signed)
+GitHub asset: https://github.com/breathebunny/royt/releases/download/v3.1.1/royt-reloaded-firefox-3.1.1.xpi

@@ -97,19 +97,17 @@ the README or release notes.
 
 ## Submission status (2026-12-07)
 
-- AMO listed version **3.1.1** submitted; status **Awaiting Review**.
-- AMO unlisted version **3.1.0** submitted for a signed XPI; status
-  **Awaiting Review**.
-- GitHub releases: **v3.1.1** with Chrome and Firefox ZIPs.
-- Signed Firefox XPI: **pending AMO review/signing**. Download it from the AMO
-  Developer Hub and attach it to the v3.1.1 release as
-  `royt-reloaded-firefox-3.1.1.xpi` when available.
+- AMO listed version **3.1.1** is **live**:
+  https://addons.mozilla.org/firefox/addon/royt-reloaded/
+- GitHub release **v3.1.1** contains the Chrome ZIP, Firefox ZIP and the
+  Mozilla-signed `royt-reloaded-firefox-3.1.1.xpi`.
+- Signed XPI SHA-256:
+  `cb000bdbe50678ee3b1834fc8ac879f5f2d2b8e316176f9afc4563bfa44f1611`
 - Chrome Web Store: **skipped** by owner (one-time developer fee).
 
 ## Post-approval
 
-- Add the live AMO URL to `README.md`, replace the "listing in review" text,
-  and publish a fresh GitHub release note.
+- The live AMO URL is in `README.md`; the signed XPI is attached to v3.1.1.
 - Download the signed AMO XPI and attach it to the GitHub release if the Actions
   workflow did not.
 - Verify the installed extension's name, version, permissions and store links.

@@ -31,34 +31,33 @@ source does not answer.
 
 ## Install
 
-> Firefox is available from Mozilla Add-ons (listing in review) and as a signed
-> XPI release asset. Chrome/Edge/Brave use the unpacked release; RoYT Reloaded
-> is not published on the Chrome Web Store.
+> **Firefox:** [install from Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/royt-reloaded/) — signed and live.
+>
+> **Chrome/Edge/Brave:** use the unpacked release below. RoYT Reloaded is not
+> published on the Chrome Web Store.
 
 ### Firefox (142 or newer)
 
-**After the Mozilla Add-ons listing is approved:** install in one click from
-[addons.mozilla.org](https://addons.mozilla.org/firefox/addon/royt-reloaded/).
+**One-click install:** [RoYT Reloaded on Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/royt-reloaded/)
+for Firefox 142 or newer. Mozilla signs the add-on and handles updates.
 
-**Permanent install from the release:**
+**Manual install from the signed XPI:**
 
 1. Download **`royt-reloaded-firefox-3.1.1.xpi`** from the
    [latest release](https://github.com/breathebunny/royt/releases/latest).
-   If the signed `.xpi` is not attached yet, use the temporary method below.
 2. Open Firefox's **Add-ons and themes** (`Ctrl+Shift+A` / `Cmd+Shift+A`).
 3. Click the gear icon and choose **Install Add-on From File…**.
 4. Select the `.xpi` and confirm.
 
-**Temporary fallback (no permanent install):**
+**Developer temporary install (unpacked source build):**
 
 1. Download and unzip **`royt-reloaded-firefox-3.1.1.zip`**.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on…** and select `manifest.json`.
 4. The extension is removed when Firefox restarts.
 
-The Firefox build is unsigned until it is signed by Mozilla. A permanent,
-signed installation requires the signed XPI from the release or the AMO
-listing.
+The AMO release and the `.xpi` attached to the GitHub release are signed by
+Mozilla. The ZIP is the unsigned source build used for local development.
 
 ### Chrome, Edge or Brave
 
